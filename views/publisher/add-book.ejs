@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>➕ إضافة كتاب جديد - مخازن المعرفة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Tajawal', sans-serif; background: #fdfdfd; margin: 0; padding: 0; color: #2f3e46; }
+    .container { max-width: 600px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 16px rgba(149,213,178,0.4); }
+    h2 { text-align: center; margin-bottom: 25px; color: #2f3e46; }
+    label { display: block; margin: 15px 0 5px; font-weight: bold; }
+    input[type="text"], input[type="number"], textarea { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+    .checkbox-group { background: #f1fdf6; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+    .checkbox-group label { display: inline-block; margin-right: 20px; cursor: pointer; }
+    
+    .file-box { border: 2px dashed #74c69d; border-radius: 10px; padding: 15px; text-align: center; cursor: pointer; margin-bottom: 15px; background: #fafafa; }
+    .file-box:hover { background: #f1fdf6; }
+    .file-box p { margin: 5px 0; font-size: 13px; color: #666; }
+    .hidden { display: none; }
+    
+    .btn { width: 100%; padding: 14px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 10px; }
+    .btn-submit { background: #74c69d; color: white; }
+    .btn-cancel { background: #ddd; color: #333; text-decoration: none; display: block; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>➕ إضافة كتاب جديد</h2>
+    <form id="addBookForm" action="/publisher/add-book" method="POST" enctype="multipart/form-data">
+      
+      <label for="title">عنوان الكتاب</label>
+      <input type="text" id="title" name="title" required>
+
+      <label for="description">الوصف</label>
+      <textarea id="description" name="description" rows="4" required></textarea>
+
+      <div class="checkbox-group">
+        <p style="margin-top:0; font-weight:bold;">اختر نوع الكتاب المتاح:</p>
+        <label><input type="checkbox" id="printCheck" name="types" value="print"> نسخة ورقية</label>
+        <label><input type="checkbox" id="pdfCheck" name="types" value="pdf"> نسخة PDF</label>
+      </div>
+
+      <div id="printFields" class="hidden">
+        <label for="price_print">سعر النسخة الورقية</label>
+        <input type="number" id="price_print" name="price_print" step="0.01" placeholder="0.00">
+      </div>
+
+      <div id="pdfFields" class="hidden">
+        <label for="price_pdf">سعر نسخة PDF</label>
+        <input type="number" id="price_pdf" name="price_pdf" step="0.01" placeholder="0.00">
+
+        <label>ملف الكتاب (PDF)</label>
+        <div class="file-box" onclick="document.getElementById('pdfInput').click();">
+          <span id="pdfStatus">☁️ اضغط لرفع ملف PDF</span>
+          <input type="file" id="pdfInput" name="pdf" accept="application/pdf" class="hidden">
+        </div>
+      </div>
+
+      <label>صورة الغلاف</label>
+      <div class="file-box" onclick="document.getElementById('coverInput').click();">
+        <span id="coverStatus">📚 اضغط لرفع صورة الغلاف</span>
+        <input type="file" id="coverInput" name="cover" accept="image/*" required class="hidden">
+      </div>
+
+      <button type="submit" class="btn btn-submit">نشر الكتاب الآن 🚀</button>
+      <a href="/publisher/dashboard" class="btn btn-cancel">إلغاء</a>
+    </form>
+  </div>
+
+  <script>
+    const pdfCheck = document.getElementById('pdfCheck');
+    const printCheck = document.getElementById('printCheck');
+    const pdfFields = document.getElementById('pdfFields');
+    const printFields = document.getElementById('printFields');
+
+    // إظهار وإخفاء الحقول
+    pdfCheck.onchange = () => pdfFields.classList.toggle('hidden', !pdfCheck.checked);
+    printCheck.onchange = () => printFields.classList.toggle('hidden', !printCheck.checked);
+
+    // تحديث اسم الملف عند الاختيار
+    document.getElementById('pdfInput').onchange = function() {
+      document.getElementById('pdfStatus').innerText = "✅ تم اختيار: " + this.files[0].name;
+    };
+    document.getElementById('coverInput').onchange = function() {
+      document.getElementById('coverStatus').innerText = "✅ تم اختيار: " + this.files[0].name;
+    };
+
+    // منع الإرسال إذا لم يتم اختيار نوع
+    document.getElementById('addBookForm').onsubmit = (e) => {
+      if (!pdfCheck.checked && !printCheck.checked) {
+        alert("الرجاء اختيار نوع واحد على الأقل (ورقي أو PDF)");
+        e.preventDefault();
+      }
+    };
+  </script>
+</body>
+</html>

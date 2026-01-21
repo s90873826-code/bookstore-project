@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title><%= book.title %> - تفاصيل الكتاب</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Tajawal', Tahoma, Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      color: #2f3e46;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .book-cover img {
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      border: 4px solid #A8C69F;
+    }
+
+    .book-info h2 {
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+
+    .book-info p {
+      margin: 10px 0;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .purchase-box {
+      margin-top: 25px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      border: 1px solid #D7E7D0;
+    }
+
+    .purchase-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .option-card {
+      background: #fff;
+      border: 1px solid #D7E7D0;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .option-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .option-card p {
+      margin-bottom: 10px;
+      color: #2563eb;
+      font-weight: bold;
+    }
+
+    .option-card form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-card input[type="tel"] {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .option-card button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      background: #74c69d;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .option-card button:hover {
+      background: #52b788;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 18px;
+      background: #95d5b2;
+      color: #2f3e46;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #74c69d;
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      .book-cover img {
+        max-height: 400px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        margin: 20px;
+        padding: 15px;
+      }
+      .book-info h2 {
+        font-size: 22px;
+      }
+      .option-card button {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="book-cover">
+      <% if (book.cover) { %>
+        <img src="/uploads/covers/<%= book.cover %>" alt="غلاف الكتاب">
+      <% } else { %>
+        <img src="https://via.placeholder.com/400x300?text=No+Cover" alt="غلاف غير متوفر">
+      <% } %>
+    </div>
+
+    <div class="book-info">
+      <h2><%= book.title %></h2>
+      <p>👤 الناشر: <%= book.publisher_name %></p>
+      <p><%= book.description %></p>
+
+      <div class="purchase-box">
+        <div class="purchase-options">
+          <% if (book.price_print && book.price_print > 0) { %>
+            <div class="option-card">
+              <h3>📦 النسخة المطبوعة</h3>
+              <p>السعر: <%= book.price_print %> دينار</p>
+              <form action="/order" method="POST">
+                <input type="hidden" name="book_id" value="<%= book.id %>">
+                <input type="hidden" name="type" value="print">
+                <!-- إدخال رقم الهاتف: أرقام فقط وطول 10 أو 11 -->
+                <input type="tel" name="phone_number" 
+                       placeholder="📱 أدخل رقم هاتفك (10 أو 11 رقم)" 
+                       pattern="[0-9]{10,11}" 
+                       minlength="10" maxlength="11" 
+                       required>
+                <button type="submit">اطلب الآن</button>
+              </form>
+              <div class="note">سيتم تحويل طلبك للناشر للتواصل معك وتوصيل النسخة</div>
+            </div>
+          <% } %>
+
+          <% if (book.pdf && book.price_pdf !== null) { %>
+            <div class="option-card">
+              <h3>💻 نسخة PDF رقمية</h3>
+              <p>السعر: <%= book.price_pdf %> دينار</p>
+              <form action="/pay/pdf" method="POST">
+                <input type="hidden" name="book_id" value="<%= book.id %>">
+                <button type="submit">شراء وقراءة الآن 💳</button>
+              </form>
+              <div class="note">دفع إلكتروني آمن - ستحصل على الكتاب فوراً في مكتبتك</div>
+            </div>
+          <% } %>
+        </div>
+      </div>
+
+      <a href="/home" class="back-btn">⬅ العودة للمتجر</a>
+    </div>
+  </div>
+</body>
+</html>
