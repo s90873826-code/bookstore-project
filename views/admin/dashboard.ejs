@@ -207,15 +207,42 @@
     </table>
 
     <h2 id="books">📚 مراقبة الكتب</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>العنوان</th>
-          <th>الناشر</th>
-          <th>تفاصيل</th>
-        </tr>
-      </thead>
-      <tbody>
+      <table>
+        <thead>
+          <tr>
+            <th>العنوان</th>
+            <th>الناشر</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (books.length > 0) { %>
+            <% books.forEach(book => { %>
+              <tr>
+                <td><%= book.title %></td>
+                <td><%= book.publisher_name %></td>
+                <td>
+                  <div style="display: flex; gap: 10px; justify-content: center;">
+                    <!-- زر عرض -->
+                    <a href="/book/<%= book.id %>" class="btn-details">عرض</a>
+                    
+                    <!-- زر حذف -->
+                    <form action="/admin/delete-book" method="POST" 
+                          onsubmit="return confirm('تحذير: هل أنت متأكد من حذف كتاب ( <%= book.title %> ) نهائياً؟');">
+                      <input type="hidden" name="bookId" value="<%= book.id %>">
+                      <button type="submit" class="btn-delete">حذف</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="3" style="text-align: center; padding: 20px;">لا توجد كتب حالياً.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
         <% books.forEach(book => { %>
           <tr>
             <td><%= book.title %></td>

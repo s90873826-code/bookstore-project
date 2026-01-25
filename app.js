@@ -220,6 +220,23 @@ app.post('/publisher/add-book', isPublisher, uploadFiles, async (req, res) => {
   } catch (err) { res.status(500).send("خطأ في إضافة الكتاب"); }
 });
 
+// --- 1. مسار حذف الكتاب ---
+app.post('/publisher/delete-book', isPublisher, async (req, res) => {
+    try {
+        const { bookId } = req.body;
+        const publisherId = req.user.id;
+
+        // التأكد أن الكتاب يخص هذا الناشر قبل الحذف
+        await db.query('DELETE FROM Books WHERE id = $1 AND publisher_id = $2', [bookId, publisherId]);
+        
+        res.redirect('/publisher/dashboard');
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("خطأ أثناء محاولة حذف الكتاب");
+    }
+});
+
+
 app.post('/publisher/update-delivery', isPublisher, async (req, res) => {
     try {
         const { orderId, newStatus } = req.body;
@@ -281,6 +298,22 @@ app.get('/logout', (req, res, next) => {
         if (err) return next(err);
         res.redirect('/');
     });
+});
+
+// مسار حذف الكتاب من قبل المدير
+app.post('/admin/delete-book', isAdmin, async (req, res) => {
+    try {
+        const { bookId } = req.body;
+
+        // تنفيذ الحذف (سيتم حذف الكتاب بغض النظر عن الناشر)
+        await db.query('DELETE FROM Books WHERE id = $1', [bookId]);
+        
+        res.redirect('/admin/dashboard');
+    } catch (err) {
+        console.error("Admin Delete Error:", err);
+        // ملاحظة: إذا فشل الحذف بسبب وجود طلبات شراء، سيظهر خطأ Foreign Key
+        res.status(500).send("خطأ: لا يمكن حذف كتاب تم شراؤه من قبل مستخدمين، أو حدث خطأ في السيرفر.");
+    }
 });
 
 // 2. مسار استقبال بيانات النموذج وحفظها

@@ -209,6 +209,45 @@
     </tbody>
   </table>
 
+  <!-- جدول الكتب -->
+<h2>📚 كتبي المنشورة</h2>
+<table>
+  <thead>
+    <tr>
+      <th>عنوان الكتاب</th>
+      <th>مبيعات PDF</th>
+      <th>مبيعات ورقية</th>
+      <th>الإجراءات</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (books.length > 0) { %>
+      <% books.forEach(book => { %>
+        <tr>
+          <td><strong><%= book.title %></strong></td>
+          <td><%= book.pdf_count %> نسخة</td>
+          <td><%= book.print_count %> طلب</td>
+          <td>
+            <div style="display: flex; gap: 5px; justify-content: center;">
+
+              <!-- زر حذف -->
+              <form action="/publisher/delete-book" method="POST" onsubmit="return confirm('هل أنت متأكد من حذف هذا الكتاب نهائياً؟');">
+                <input type="hidden" name="bookId" value="<%= book.id %>">
+                <button type="submit" 
+                  style="background: #e63946; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
+                  حذف
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr><td colspan="4">لم تقم بنشر أي كتب بعد.</td></tr>
+    <% } %>
+  </tbody>
+</table>
+
   <!-- جدول الطلبات -->
   <h2>🚚 طلبات الشحن والزبائن</h2>
   <table>
