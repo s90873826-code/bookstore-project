@@ -345,8 +345,9 @@ app.post('/contact', async (req, res) => {
     }
 });
 
+// تأكد من أن هذا في نهاية ملف app.js تماماً
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`🚀 Server is running on port ${PORT}`);
 });
