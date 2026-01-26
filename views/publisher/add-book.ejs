@@ -2,96 +2,1140 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>➕ إضافة كتاب جديد - مخازن المعرفة</title>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Tajawal', sans-serif; background: #fdfdfd; margin: 0; padding: 0; color: #2f3e46; }
-    .container { max-width: 600px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 16px rgba(149,213,178,0.4); }
-    h2 { text-align: center; margin-bottom: 25px; color: #2f3e46; }
-    label { display: block; margin: 15px 0 5px; font-weight: bold; }
-    input[type="text"], input[type="number"], textarea { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
-    .checkbox-group { background: #f1fdf6; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
-    .checkbox-group label { display: inline-block; margin-right: 20px; cursor: pointer; }
-    
-    .file-box { border: 2px dashed #74c69d; border-radius: 10px; padding: 15px; text-align: center; cursor: pointer; margin-bottom: 15px; background: #fafafa; }
-    .file-box:hover { background: #f1fdf6; }
-    .file-box p { margin: 5px 0; font-size: 13px; color: #666; }
-    .hidden { display: none; }
-    
-    .btn { width: 100%; padding: 14px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 10px; }
-    .btn-submit { background: #74c69d; color: white; }
-    .btn-cancel { background: #ddd; color: #333; text-decoration: none; display: block; text-align: center; }
+    /* إعادة تعيين القيم الأساسية */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(135deg, #f8faf9, #ffffff);
+      margin: 0;
+      padding: 0;
+      color: #2f3e46;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+    }
+
+    /* شريط التنقل */
+    .navbar {
+      background: linear-gradient(135deg, #D7E7D0, #ffffff);
+      padding: clamp(15px, 4vw, 20px) clamp(15px, 5vw, 30px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+      border-bottom: 3px solid #74c69d;
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #2f3e46;
+    }
+
+    .logo-icon {
+      font-size: clamp(22px, 6vw, 26px);
+      background: rgba(116, 198, 157, 0.2);
+      width: clamp(42px, 10vw, 52px);
+      height: clamp(42px, 10vw, 52px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(116, 198, 157, 0.3);
+    }
+
+    .logo-text {
+      font-size: clamp(18px, 5vw, 22px);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(10px, 3vw, 20px);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #2f3e46;
+      font-weight: 600;
+      font-size: clamp(14px, 4vw, 16px);
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .nav-links li a:hover {
+      background: rgba(116, 198, 157, 0.2);
+      color: #1b4332;
+      transform: translateY(-2px);
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: clamp(20px, 5vw, 40px) clamp(15px, 4vw, 25px);
+    }
+
+    /* عنوان الصفحة */
+    .page-header {
+      text-align: center;
+      margin-bottom: clamp(25px, 6vw, 40px);
+      padding-bottom: clamp(15px, 4vw, 25px);
+      border-bottom: 2px solid rgba(116, 198, 157, 0.3);
+    }
+
+    .page-title {
+      color: #2f3e46;
+      font-size: clamp(26px, 7vw, 34px);
+      margin-bottom: clamp(10px, 3vw, 15px);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .title-icon {
+      font-size: clamp(28px, 7vw, 36px);
+      color: #74c69d;
+    }
+
+    .page-subtitle {
+      color: #555;
+      font-size: clamp(16px, 4vw, 18px);
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* نموذج الإضافة */
+    .form-container {
+      background: white;
+      border-radius: 20px;
+      padding: clamp(25px, 6vw, 40px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(116, 198, 157, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, #74c69d, #52b788);
+    }
+
+    .form-step {
+      margin-bottom: clamp(25px, 6vw, 35px);
+      padding-bottom: clamp(15px, 4vw, 25px);
+      border-bottom: 1px solid rgba(116, 198, 157, 0.2);
+    }
+
+    .form-step:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .step-title {
+      color: #2d6a4f;
+      font-size: clamp(20px, 5vw, 24px);
+      margin-bottom: clamp(15px, 4vw, 25px);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-icon {
+      font-size: clamp(22px, 6vw, 26px);
+      color: #74c69d;
+    }
+
+    /* حقول النموذج */
+    .form-group {
+      margin-bottom: clamp(20px, 5vw, 30px);
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: clamp(8px, 2vw, 12px);
+      font-weight: 600;
+      color: #2f3e46;
+      font-size: clamp(15px, 4vw, 16px);
+    }
+
+    .required {
+      color: #e63946;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: clamp(14px, 4vw, 16px);
+      border: 2px solid rgba(116, 198, 157, 0.3);
+      border-radius: 12px;
+      font-size: clamp(15px, 4vw, 16px);
+      font-family: 'Tajawal', sans-serif;
+      transition: all 0.3s ease;
+      background: #f9f9f9;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: #74c69d;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(116, 198, 157, 0.2);
+    }
+
+    .form-textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-hint {
+      font-size: clamp(13px, 3vw, 14px);
+      color: #666;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hint-icon {
+      font-size: clamp(14px, 3vw, 15px);
+    }
+
+    /* اختيار نوع الكتاب */
+    .type-selection {
+      background: rgba(116, 198, 157, 0.08);
+      border-radius: 16px;
+      padding: clamp(20px, 5vw, 25px);
+      margin-bottom: clamp(20px, 5vw, 30px);
+      border: 1px solid rgba(116, 198, 157, 0.2);
+    }
+
+    .type-title {
+      font-size: clamp(18px, 5vw, 20px);
+      color: #2f3e46;
+      margin-bottom: clamp(15px, 4vw, 20px);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .type-icon {
+      font-size: clamp(20px, 5vw, 22px);
+      color: #74c69d;
+    }
+
+    .type-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: clamp(15px, 4vw, 25px);
+    }
+
+    .type-option {
+      background: white;
+      border: 2px solid rgba(116, 198, 157, 0.3);
+      border-radius: 12px;
+      padding: clamp(15px, 4vw, 20px);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .type-option:hover {
+      border-color: #74c69d;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(116, 198, 157, 0.15);
+    }
+
+    .type-option.active {
+      border-color: #74c69d;
+      background: rgba(116, 198, 157, 0.1);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(116, 198, 157, 0.2);
+    }
+
+    .option-icon {
+      font-size: clamp(28px, 7vw, 36px);
+      color: #74c69d;
+    }
+
+    .option-title {
+      font-size: clamp(16px, 4vw, 18px);
+      font-weight: 700;
+      color: #2f3e46;
+    }
+
+    .option-description {
+      font-size: clamp(13px, 3vw, 14px);
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .checkbox-hidden {
+      display: none;
+    }
+
+    /* حقول الأسعار */
+    .price-fields {
+      background: rgba(116, 198, 157, 0.05);
+      border-radius: 16px;
+      padding: clamp(20px, 5vw, 25px);
+      margin-bottom: clamp(20px, 5vw, 30px);
+      border: 1px solid rgba(116, 198, 157, 0.1);
+      display: none;
+    }
+
+    .price-fields.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .price-input-group {
+      margin-bottom: clamp(15px, 4vw, 20px);
+    }
+
+    .price-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: #2f3e46;
+      margin-bottom: 8px;
+      font-size: clamp(15px, 4vw, 16px);
+    }
+
+    .currency {
+      color: #2d6a4f;
+      font-weight: 700;
+      background: rgba(116, 198, 157, 0.1);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: clamp(14px, 3vw, 15px);
+    }
+
+    .price-input {
+      width: 100%;
+      padding: clamp(14px, 4vw, 16px);
+      border: 2px solid rgba(116, 198, 157, 0.3);
+      border-radius: 12px;
+      font-size: clamp(15px, 4vw, 16px);
+      text-align: left;
+      direction: ltr;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    /* رفع الملفات */
+    .file-upload {
+      margin-bottom: clamp(20px, 5vw, 30px);
+    }
+
+    .upload-area {
+      border: 3px dashed rgba(116, 198, 157, 0.4);
+      border-radius: 16px;
+      padding: clamp(25px, 6vw, 40px) 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: rgba(116, 198, 157, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-area:hover {
+      border-color: #74c69d;
+      background: rgba(116, 198, 157, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .upload-area.active {
+      border-color: #74c69d;
+      background: rgba(116, 198, 157, 0.1);
+    }
+
+    .upload-icon {
+      font-size: clamp(32px, 8vw, 48px);
+      color: #74c69d;
+      margin-bottom: 15px;
+    }
+
+    .upload-text {
+      font-size: clamp(16px, 4vw, 18px);
+      color: #2f3e46;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .upload-subtext {
+      font-size: clamp(13px, 3vw, 14px);
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .file-info {
+      background: white;
+      border-radius: 12px;
+      padding: clamp(12px, 3vw, 15px);
+      margin-top: 15px;
+      border: 1px solid rgba(116, 198, 157, 0.2);
+      display: none;
+    }
+
+    .file-info.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .file-name {
+      font-weight: 600;
+      color: #2f3e46;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .file-size {
+      font-size: clamp(12px, 3vw, 13px);
+      color: #666;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    /* أزرار الإجراءات */
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(15px, 4vw, 25px);
+      margin-top: clamp(25px, 6vw, 40px);
+      padding-top: clamp(15px, 4vw, 25px);
+      border-top: 1px solid rgba(116, 198, 157, 0.2);
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 200px;
+      padding: clamp(15px, 4vw, 18px);
+      border: none;
+      border-radius: 12px;
+      font-size: clamp(16px, 4vw, 18px);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: width 0.4s ease;
+      z-index: 1;
+    }
+
+    .btn:hover::before {
+      width: 100%;
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-icon {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(18px, 5vw, 20px);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #74c69d, #52b788);
+      color: white;
+      box-shadow: 0 6px 20px rgba(116, 198, 157, 0.3);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(116, 198, 157, 0.4);
+    }
+
+    .btn-cancel {
+      background: rgba(116, 198, 157, 0.1);
+      color: #2f3e46;
+      border: 2px solid rgba(116, 198, 157, 0.3);
+    }
+
+    .btn-cancel:hover {
+      background: rgba(116, 198, 157, 0.2);
+      border-color: #74c69d;
+      transform: translateY(-3px);
+    }
+
+    /* تذييل الصفحة */
+    footer {
+      background: linear-gradient(135deg, #1a4630, #2f3e46);
+      color: white;
+      padding: clamp(25px, 6vw, 40px) 15px;
+      text-align: center;
+      margin-top: clamp(40px, 8vw, 60px);
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    footer p {
+      margin-bottom: clamp(10px, 3vw, 15px);
+      font-size: clamp(14px, 4vw, 16px);
+      opacity: 0.9;
+    }
+
+    /* استجابة للأجهزة الصغيرة */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: clamp(10px, 3vw, 15px);
+      }
+      
+      .nav-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+      }
+      
+      .nav-links {
+        justify-content: center;
+      }
+      
+      .type-options {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-actions {
+        flex-direction: column;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      
+      .nav-links li a {
+        width: 200px;
+        justify-content: center;
+      }
+      
+      .upload-area {
+        padding: 25px 15px;
+      }
+      
+      .price-input {
+        padding: 12px 10px;
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .container {
+        padding: 15px 10px;
+      }
+      
+      .form-container {
+        padding: 20px 15px;
+        border-radius: 16px;
+      }
+      
+      .btn {
+        padding: 14px 12px;
+        font-size: 16px;
+      }
+    }
+
+    /* تحسينات للتفاعل مع اللمس */
+    @media (hover: none) {
+      .type-option:hover,
+      .upload-area:hover,
+      .btn-submit:hover,
+      .btn-cancel:hover {
+        transform: none;
+      }
+      
+      .type-option:active,
+      .upload-area:active,
+      .btn-submit:active,
+      .btn-cancel:active {
+        transform: scale(0.98);
+      }
+    }
+
+    /* تحسينات للوصول */
+    input:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible,
+    .upload-area:focus-visible {
+      outline: 3px solid rgba(116, 198, 157, 0.5);
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h2>➕ إضافة كتاب جديد</h2>
-    <form id="addBookForm" action="/publisher/add-book" method="POST" enctype="multipart/form-data">
+  <!-- شريط التنقل -->
+  <div class="navbar">
+    <div class="nav-content">
+      <a href="/home" class="logo">
+        <div class="logo-icon">📚</div>
+        <span class="logo-text">مخازن المعرفة</span>
+      </a>
       
-      <label for="title">عنوان الكتاب</label>
-      <input type="text" id="title" name="title" required>
-
-      <label for="description">الوصف</label>
-      <textarea id="description" name="description" rows="4" required></textarea>
-
-      <div class="checkbox-group">
-        <p style="margin-top:0; font-weight:bold;">اختر نوع الكتاب المتاح:</p>
-        <label><input type="checkbox" id="printCheck" name="types" value="print"> نسخة ورقية</label>
-        <label><input type="checkbox" id="pdfCheck" name="types" value="pdf"> نسخة PDF</label>
-      </div>
-
-      <div id="printFields" class="hidden">
-        <label for="price_print">سعر النسخة الورقية</label>
-        <input type="number" id="price_print" name="price_print" step="0.01" placeholder="0.00">
-      </div>
-
-      <div id="pdfFields" class="hidden">
-        <label for="price_pdf">سعر نسخة PDF</label>
-        <input type="number" id="price_pdf" name="price_pdf" step="0.01" placeholder="0.00">
-
-        <label>ملف الكتاب (PDF)</label>
-        <div class="file-box" onclick="document.getElementById('pdfInput').click();">
-          <span id="pdfStatus">☁️ اضغط لرفع ملف PDF</span>
-          <input type="file" id="pdfInput" name="pdf" accept="application/pdf" class="hidden">
-        </div>
-      </div>
-
-      <label>صورة الغلاف</label>
-      <div class="file-box" onclick="document.getElementById('coverInput').click();">
-        <span id="coverStatus">📚 اضغط لرفع صورة الغلاف</span>
-        <input type="file" id="coverInput" name="cover" accept="image/*" required class="hidden">
-      </div>
-
-      <button type="submit" class="btn btn-submit">نشر الكتاب الآن 🚀</button>
-      <a href="/publisher/dashboard" class="btn btn-cancel">إلغاء</a>
-    </form>
+      <ul class="nav-links">
+        <li><a href="/publisher/dashboard">
+          <span class="btn-icon">📊</span>
+          <span>لوحة التحكم</span>
+        </a></li>
+        <li><a href="/logout">
+          <span class="btn-icon">🚪</span>
+          <span>تسجيل الخروج</span>
+        </a></li>
+      </ul>
+    </div>
   </div>
 
+  <!-- المحتوى الرئيسي -->
+  <div class="container">
+    <!-- عنوان الصفحة -->
+    <div class="page-header">
+      <h1 class="page-title">
+        <span class="title-icon">➕</span>
+        إضافة كتاب جديد
+      </h1>
+      <p class="page-subtitle">أضف كتابك إلى منصة مخازن المعرفة وابدأ رحلتك في نشر المعرفة</p>
+    </div>
+
+    <!-- نموذج الإضافة -->
+    <div class="form-container">
+      <form id="addBookForm" action="/publisher/add-book" method="POST" enctype="multipart/form-data">
+        <!-- الخطوة 1: معلومات الكتاب -->
+        <div class="form-step">
+          <h2 class="step-title">
+            <span class="step-icon">📖</span>
+            معلومات الكتاب الأساسية
+          </h2>
+          
+          <div class="form-group">
+            <label for="title" class="form-label">
+              عنوان الكتاب <span class="required">*</span>
+            </label>
+            <input type="text" id="title" name="title" class="form-input" required 
+                   placeholder="أدخل عنوان الكتاب الكامل">
+            <div class="form-hint">
+              <span class="hint-icon">💡</span>
+              اختر عنواناً جذاباً وواضحاً يجذب القراء
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="description" class="form-label">
+              وصف الكتاب <span class="required">*</span>
+            </label>
+            <textarea id="description" name="description" class="form-textarea" required 
+                      placeholder="اكتب وصفاً مفصلاً عن الكتاب، يتضمن الفئة المستهدفة والمحتوى العام"></textarea>
+            <div class="form-hint">
+              <span class="hint-icon">📝</span>
+              وصف جيد يساعد القراء على فهم محتوى الكتاب ومدى ملاءمته لهم
+            </div>
+          </div>
+        </div>
+
+        <!-- الخطوة 2: نوع الكتاب -->
+        <div class="form-step">
+          <h2 class="step-title">
+            <span class="step-icon">🎯</span>
+            نوع الكتاب المتاح
+          </h2>
+          
+          <div class="type-selection">
+            <h3 class="type-title">
+              <span class="type-icon">📦</span>
+              اختر نوع الكتاب الذي تريد نشره
+            </h3>
+            
+            <div class="type-options">
+              <div class="type-option" id="printOption" onclick="toggleType('print')">
+                <div class="option-icon">📦</div>
+                <div class="option-title">نسخة ورقية</div>
+                <div class="option-description">كتاب مطبوع يصل إلى عنوان العميل</div>
+                <input type="checkbox" id="printCheck" name="types" value="print" class="checkbox-hidden">
+              </div>
+              
+              <div class="type-option" id="pdfOption" onclick="toggleType('pdf')">
+                <div class="option-icon">💻</div>
+                <div class="option-title">نسخة PDF</div>
+                <div class="option-description">كتاب رقمي للتحميل والقراءة الفورية</div>
+                <input type="checkbox" id="pdfCheck" name="types" value="pdf" class="checkbox-hidden">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- حقول الأسعار (تظهر حسب الاختيار) -->
+        <div class="price-fields" id="printFields">
+          <h3 class="step-title">
+            <span class="step-icon">💰</span>
+            سعر النسخة المطبوعة
+          </h3>
+          
+          <div class="price-input-group">
+            <label class="price-label">
+              سعر النسخة الورقية
+              <span class="currency">دينار</span>
+            </label>
+            <input type="number" id="price_print" name="price_print" class="price-input" 
+                   step="0.01" min="0" placeholder="0.00">
+            <div class="form-hint">
+              <span class="hint-icon">💡</span>
+              يشمل السعر تكاليف الطباعة والتوصيل
+            </div>
+          </div>
+        </div>
+
+        <div class="price-fields" id="pdfFields">
+          <h3 class="step-title">
+            <span class="step-icon">💰</span>
+            سعر النسخة الرقمية
+          </h3>
+          
+          <div class="price-input-group">
+            <label class="price-label">
+              سعر نسخة PDF
+              <span class="currency">دينار</span>
+            </label>
+            <input type="number" id="price_pdf" name="price_pdf" class="price-input" 
+                   step="0.01" min="0" placeholder="0.00">
+            <div class="form-hint">
+              <span class="hint-icon">💡</span>
+              سعر مناسب يشجع القراء على الشراء
+            </div>
+          </div>
+          
+          <!-- رفع ملف PDF -->
+          <div class="file-upload">
+            <label class="form-label">ملف الكتاب (PDF) <span class="required">*</span></label>
+            <div class="upload-area" id="pdfUploadArea" onclick="triggerFileInput('pdfInput')">
+              <div class="upload-icon">📄</div>
+              <div class="upload-text" id="pdfUploadText">انقر لرفع ملف PDF</div>
+              <div class="upload-subtext">الحد الأقصى: 50MB • الصيغة المدعومة: PDF</div>
+            </div>
+            <div class="file-info" id="pdfFileInfo">
+              <div class="file-name">
+                <span>✅</span>
+                <span id="pdfFileName">اسم الملف</span>
+              </div>
+              <div class="file-size" id="pdfFileSize">حجم الملف</div>
+            </div>
+            <input type="file" id="pdfInput" name="pdf" accept=".pdf" class="file-input" 
+                   onchange="handleFileSelect('pdf', this)">
+          </div>
+        </div>
+
+        <!-- رفع صورة الغلاف -->
+        <div class="form-step">
+          <h2 class="step-title">
+            <span class="step-icon">🖼️</span>
+            صورة الغلاف
+          </h2>
+          
+          <div class="file-upload">
+            <div class="upload-area" id="coverUploadArea" onclick="triggerFileInput('coverInput')">
+              <div class="upload-icon">📚</div>
+              <div class="upload-text" id="coverUploadText">انقر لرفع صورة الغلاف</div>
+              <div class="upload-subtext">الحد الأقصى: 10MB • الصيغ المدعومة: JPG, PNG, WebP</div>
+            </div>
+            <div class="file-info" id="coverFileInfo">
+              <div class="file-name">
+                <span>✅</span>
+                <span id="coverFileName">اسم الملف</span>
+              </div>
+              <div class="file-size" id="coverFileSize">حجم الملف</div>
+            </div>
+            <input type="file" id="coverInput" name="cover" accept="image/*" class="file-input" 
+                   required onchange="handleFileSelect('cover', this)">
+            <div class="form-hint">
+              <span class="hint-icon">🎨</span>
+              صورة جيدة تجذب القراء وتزيد من مبيعات الكتاب
+            </div>
+          </div>
+        </div>
+
+        <!-- أزرار الإجراءات -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-submit" id="submitBtn">
+            <span class="btn-icon">🚀</span>
+            <span>نشر الكتاب الآن</span>
+          </button>
+          
+          <a href="/publisher/dashboard" class="btn btn-cancel">
+            <span class="btn-icon">↩️</span>
+            <span>إلغاء والعودة</span>
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- تذييل الصفحة -->
+  <footer>
+    <div class="footer-content">
+      <p>جميع الحقوق محفوظة &copy; 2026 مخازن المعرفة</p>
+      <p>منصة الناشرين - نشر المعرفة بسهولة</p>
+    </div>
+  </footer>
+
   <script>
-    const pdfCheck = document.getElementById('pdfCheck');
-    const printCheck = document.getElementById('printCheck');
-    const pdfFields = document.getElementById('pdfFields');
-    const printFields = document.getElementById('printFields');
-
-    // إظهار وإخفاء الحقول
-    pdfCheck.onchange = () => pdfFields.classList.toggle('hidden', !pdfCheck.checked);
-    printCheck.onchange = () => printFields.classList.toggle('hidden', !printCheck.checked);
-
-    // تحديث اسم الملف عند الاختيار
-    document.getElementById('pdfInput').onchange = function() {
-      document.getElementById('pdfStatus').innerText = "✅ تم اختيار: " + this.files[0].name;
-    };
-    document.getElementById('coverInput').onchange = function() {
-      document.getElementById('coverStatus').innerText = "✅ تم اختيار: " + this.files[0].name;
-    };
-
-    // منع الإرسال إذا لم يتم اختيار نوع
-    document.getElementById('addBookForm').onsubmit = (e) => {
-      if (!pdfCheck.checked && !printCheck.checked) {
-        alert("الرجاء اختيار نوع واحد على الأقل (ورقي أو PDF)");
-        e.preventDefault();
+    // تحسينات تفاعلية لتحسين تجربة المستخدم على الهواتف
+    document.addEventListener('DOMContentLoaded', function() {
+      // تحميل متدرج للصفحة
+      const formContainer = document.querySelector('.form-container');
+      formContainer.style.opacity = '0';
+      formContainer.style.transform = 'translateY(20px)';
+      
+      setTimeout(() => {
+        formContainer.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        formContainer.style.opacity = '1';
+        formContainer.style.transform = 'translateY(0)';
+      }, 150);
+      
+      // تحسين تجربة النقر على الأجهزة المحمولة
+      const interactiveElements = document.querySelectorAll('.type-option, .upload-area, .btn');
+      interactiveElements.forEach(element => {
+        element.addEventListener('touchstart', function() {
+          this.style.transform = 'scale(0.98)';
+        });
+        
+        element.addEventListener('touchend', function() {
+          this.style.transform = 'scale(1)';
+        });
+      });
+      
+      // إضافة تأثير للأيقونة عند تحميل الصفحة
+      setTimeout(() => {
+        const logoIcon = document.querySelector('.logo-icon');
+        logoIcon.style.transition = 'transform 0.4s ease';
+        logoIcon.style.transform = 'scale(1.1) rotate(5deg)';
+        
+        setTimeout(() => {
+          logoIcon.style.transform = 'scale(1) rotate(0deg)';
+        }, 400);
+      }, 500);
+    });
+    
+    // دالة لتفعيل/إلغاء تفعيل نوع الكتاب
+    function toggleType(type) {
+      const option = document.getElementById(`${type}Option`);
+      const checkbox = document.getElementById(`${type}Check`);
+      const priceFields = document.getElementById(`${type}Fields`);
+      
+      // تبديل الحالة
+      option.classList.toggle('active');
+      checkbox.checked = option.classList.contains('active');
+      
+      // إظهار/إخفاء حقول السعر
+      if (checkbox.checked) {
+        priceFields.classList.add('active');
+      } else {
+        priceFields.classList.remove('active');
       }
-    };
+      
+      // إضافة تأثير
+      option.style.transition = 'all 0.3s ease';
+      option.style.transform = checkbox.checked ? 'translateY(-5px)' : 'translateY(0)';
+      
+      // التحقق من صحة النموذج
+      validateForm();
+    }
+    
+    // دالة لفتح نافذة اختيار الملف
+    function triggerFileInput(inputId) {
+      document.getElementById(inputId).click();
+    }
+    
+    // دالة لمعالجة اختيار الملف
+    function handleFileSelect(type, input) {
+      const file = input.files[0];
+      if (!file) return;
+      
+      // تحديث واجهة المستخدم
+      const uploadArea = document.getElementById(`${type}UploadArea`);
+      const uploadText = document.getElementById(`${type}UploadText`);
+      const fileInfo = document.getElementById(`${type}FileInfo`);
+      const fileName = document.getElementById(`${type}FileName`);
+      const fileSize = document.getElementById(`${type}FileSize`);
+      
+      // التحقق من نوع الملف
+      if (type === 'pdf' && !file.type.includes('pdf')) {
+        alert('⚠️ يرجى اختيار ملف PDF فقط');
+        input.value = '';
+        return;
+      }
+      
+      if (type === 'cover' && !file.type.includes('image')) {
+        alert('⚠️ يرجى اختيار صورة فقط');
+        input.value = '';
+        return;
+      }
+      
+      // التحقق من حجم الملف
+      const maxSize = type === 'pdf' ? 50 * 1024 * 1024 : 10 * 1024 * 1024; // 50MB للPDF، 10MB للصور
+      if (file.size > maxSize) {
+        alert(`⚠️ حجم الملف كبير جداً. الحد الأقصى: ${type === 'pdf' ? '50MB' : '10MB'}`);
+        input.value = '';
+        return;
+      }
+      
+      // تحديث المعلومات
+      uploadArea.classList.add('active');
+      uploadText.textContent = '✅ تم اختيار الملف';
+      fileName.textContent = file.name;
+      fileSize.textContent = formatFileSize(file.size);
+      fileInfo.classList.add('active');
+      
+      // إضافة تأثير
+      uploadArea.style.transition = 'all 0.3s ease';
+      uploadArea.style.transform = 'translateY(-3px)';
+      
+      setTimeout(() => {
+        uploadArea.style.transform = 'translateY(0)';
+      }, 300);
+      
+      // التحقق من صحة النموذج
+      validateForm();
+    }
+    
+    // دالة لتنسيق حجم الملف
+    function formatFileSize(bytes) {
+      if (bytes === 0) return '0 بايت';
+      
+      const k = 1024;
+      const sizes = ['بايت', 'كيلوبايت', 'ميجابايت', 'جيجابايت'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+    
+    // دالة للتحقق من صحة النموذج
+    function validateForm() {
+      const printChecked = document.getElementById('printCheck').checked;
+      const pdfChecked = document.getElementById('pdfCheck').checked;
+      const title = document.getElementById('title').value.trim();
+      const description = document.getElementById('description').value.trim();
+      const coverFile = document.getElementById('coverInput').files[0];
+      const pdfFile = document.getElementById('pdfInput').files[0];
+      const submitBtn = document.getElementById('submitBtn');
+      
+      let isValid = true;
+      let errorMessage = '';
+      
+      // التحقق من الحقول الأساسية
+      if (!title) {
+        isValid = false;
+        errorMessage = '⚠️ العنوان مطلوب';
+      } else if (!description || description.length < 10) {
+        isValid = false;
+        errorMessage = '⚠️ الوصف يجب أن يكون 10 أحرف على الأقل';
+      } else if (!coverFile) {
+        isValid = false;
+        errorMessage = '⚠️ صورة الغلاف مطلوبة';
+      } else if (!printChecked && !pdfChecked) {
+        isValid = false;
+        errorMessage = '⚠️ يرجى اختيار نوع واحد على الأقل (ورقي أو PDF)';
+      } else if (printChecked && !document.getElementById('price_print').value) {
+        isValid = false;
+        errorMessage = '⚠️ سعر النسخة المطبوعة مطلوب';
+      } else if (pdfChecked && (!document.getElementById('price_pdf').value || !pdfFile)) {
+        isValid = false;
+        errorMessage = '⚠️ سعر وملف PDF مطلوبان للنسخة الرقمية';
+      }
+      
+      // تحديث حالة زر الإرسال
+      if (isValid) {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        submitBtn.style.cursor = 'pointer';
+        submitBtn.innerHTML = '<span class="btn-icon">🚀</span><span>نشر الكتاب الآن</span>';
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.7';
+        submitBtn.style.cursor = 'not-allowed';
+        submitBtn.innerHTML = '<span class="btn-icon">⏳</span><span>أكمل الحقول المطلوبة</span>';
+      }
+      
+      // إظهار رسالة الخطأ إذا لزم الأمر
+      if (errorMessage) {
+        showValidationMessage(errorMessage);
+      } else {
+        hideValidationMessage();
+      }
+      
+      return isValid;
+    }
+    
+    // دالة لعرض رسالة التحقق
+    function showValidationMessage(message) {
+      let validationDiv = document.getElementById('validationMessage');
+      
+      if (!validationDiv) {
+        validationDiv = document.createElement('div');
+        validationDiv.id = 'validationMessage';
+        validationDiv.style.cssText = `
+          background: linear-gradient(135deg, #ffe8cc, #ffd8a8);
+          border: 2px solid #d9480f;
+          border-radius: 12px;
+          padding: 15px 20px;
+          margin: 20px 0;
+          color: #d9480f;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          animation: fadeIn 0.3s ease;
+        `;
+        
+        const form = document.getElementById('addBookForm');
+        const firstChild = form.firstChild;
+        form.insertBefore(validationDiv, firstChild);
+      }
+      
+      validationDiv.innerHTML = `<span>⚠️</span><span>${message}</span>`;
+      validationDiv.style.display = 'flex';
+    }
+    
+    // دالة لإخفاء رسالة التحقق
+    function hideValidationMessage() {
+      const validationDiv = document.getElementById('validationMessage');
+      if (validationDiv) {
+        validationDiv.style.display = 'none';
+      }
+    }
+    
+    // إضافة مستمعات الأحداث للتحقق أثناء الكتابة
+    document.getElementById('title').addEventListener('input', validateForm);
+    document.getElementById('description').addEventListener('input', validateForm);
+    document.getElementById('price_print').addEventListener('input', validateForm);
+    document.getElementById('price_pdf').addEventListener('input', validateForm);
+    document.getElementById('coverInput').addEventListener('change', validateForm);
+    document.getElementById('pdfInput').addEventListener('change', validateForm);
+    
+    // منع الإرسال إذا كان النموذج غير صالح
+    document.getElementById('addBookForm').addEventListener('submit', function(e) {
+      if (!validateForm()) {
+        e.preventDefault();
+        showValidationMessage('⚠️ يرجى إكمال جميع الحقول المطلوبة بشكل صحيح');
+        
+        // اهتزاز النموذج للإشارة إلى الخطأ
+        this.style.transition = 'transform 0.3s ease';
+        this.style.transform = 'translateX(10px)';
+        
+        setTimeout(() => {
+          this.style.transform = 'translateX(-10px)';
+          
+          setTimeout(() => {
+            this.style.transform = 'translateX(0)';
+          }, 100);
+        }, 100);
+      } else {
+        // تغيير نص زر الإرسال أثناء المعالجة
+        const submitBtn = document.getElementById('submitBtn');
+        const originalText = submitBtn.querySelector('span:last-child').textContent;
+        submitBtn.querySelector('span:last-child').textContent = 'جاري النشر...';
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.7';
+        submitBtn.style.cursor = 'not-allowed';
+        
+        // محاكاة الإرسال (في التطبيق الحقيقي، سيتم إرسال النموذج)
+        setTimeout(() => {
+          submitBtn.querySelector('span:last-child').textContent = originalText;
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          submitBtn.style.cursor = 'pointer';
+        }, 2000);
+      }
+    });
+    
+    // التحقق الأولي للنموذج
+    setTimeout(validateForm, 500);
   </script>
 </body>
 </html>
