@@ -16,21 +16,21 @@
     /* قسم الترحيب */
     .hero {
       text-align: center;
-      padding: 80px 20px;
+      padding: 60px 20px;
       background: #d8f3dc;
     }
 
     .hero h1 {
-      font-size: 48px;
-      margin-bottom: 20px;
+      font-size: 42px;
+      margin-bottom: 15px;
       color: #2f3e46;
     }
 
     .hero p {
-      font-size: 20px;
+      font-size: 18px;
       color: #555;
-      margin-bottom: 40px;
-      max-width: 600px;
+      margin-bottom: 30px;
+      max-width: 500px;
       margin-left: auto;
       margin-right: auto;
       line-height: 1.6;
@@ -38,12 +38,12 @@
 
     .btn-start {
       display: inline-block;
-      padding: 15px 40px;
+      padding: 12px 30px;
       background: #95d5b2;
       color: #2f3e46;
       text-decoration: none;
       border-radius: 8px;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: bold;
       transition: all 0.3s ease;
     }
@@ -56,16 +56,16 @@
     /* قسم المميزات */
     .features {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
-      padding: 60px 20px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 40px 15px;
       text-align: center;
     }
 
     .feature-box {
       background: white;
       border-radius: 10px;
-      padding: 30px;
+      padding: 20px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
       transition: transform 0.3s;
     }
@@ -75,40 +75,43 @@
     }
 
     .feature-icon {
-      font-size: 40px;
-      margin-bottom: 15px;
+      font-size: 36px;
+      margin-bottom: 10px;
       color: #2f3e46;
     }
 
     .feature-box h3 {
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: #2f3e46;
-      font-size: 20px;
+      font-size: 18px;
     }
 
     .feature-box p {
       color: #555;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.5;
     }
 
     /* Responsive */
-    @media (max-width: 992px) {
-      .hero h1 { font-size: 40px; }
-      .hero p { font-size: 18px; }
-      .btn-start { font-size: 16px; padding: 12px 30px; }
+    @media (max-width: 768px) {
+      .hero { padding: 40px 15px; }
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 16px; margin-bottom: 25px; }
+      .btn-start { font-size: 15px; padding: 10px 25px; }
+      .features { grid-template-columns: 1fr; gap: 15px; }
+      .feature-box { padding: 18px; }
+      .feature-icon { font-size: 32px; }
+      .feature-box h3 { font-size: 17px; }
+      .feature-box p { font-size: 14px; }
     }
 
-    @media (max-width: 576px) {
-      .hero { padding: 50px 15px; }
+    @media (max-width: 480px) {
       .hero h1 { font-size: 26px; }
-      .hero p { font-size: 14px; margin-bottom: 25px; }
-      .btn-start { font-size: 14px; padding: 10px 20px; width: 100%; max-width: 250px; }
-      .features { grid-template-columns: 1fr; gap: 20px; padding: 30px 15px; }
-      .feature-box { padding: 20px; }
+      .hero p { font-size: 15px; }
+      .btn-start { width: 100%; max-width: 220px; }
       .feature-icon { font-size: 28px; }
-      .feature-box h3 { font-size: 18px; }
-      .feature-box p { font-size: 14px; }
+      .feature-box h3 { font-size: 16px; }
+      .feature-box p { font-size: 13px; }
     }
   </style>
 </head>
