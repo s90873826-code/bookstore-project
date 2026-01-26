@@ -66,7 +66,7 @@ passport.deserializeUser(async (id, done) => {
 passport.use(new GoogleStrategy({
     clientID: process.env.GOOGLE_CLIENT_ID,
     clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-    callbackURL: "https://bookstore-project-production.up.railway.app//auth/google/callback"
+    callbackURL: process.env.GOOGLE_CALLBACK_URL || "/auth/google/callback"
   },
   async (accessToken, refreshToken, profile, done) => {
     try {
@@ -85,7 +85,7 @@ passport.use(new GoogleStrategy({
 passport.use(new FacebookStrategy({
     clientID: process.env.FACEBOOK_CLIENT_ID,
     clientSecret: process.env.FACEBOOK_CLIENT_SECRET,
-    callbackURL: "http://localhost:3000/auth/facebook/callback",
+    callbackURL: process.env.FACEBOOK_CALLBACK_URL || "/auth/facebook/callback",
     profileFields: ['id', 'displayName', 'emails']
   },
   async (accessToken, refreshToken, profile, done) => {
