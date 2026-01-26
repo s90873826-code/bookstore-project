@@ -1,26 +1,20 @@
 const { Pool } = require('pg');
 
-// التحقق من وجود الرابط قبل المحاولة
-if (!process.env.DATABASE_URL) {
-    console.error("❌ ERROR: DATABASE_URL is not defined in environment variables!");
+// طباعة الرابط (للتأكد فقط) - سيظهر في اللوجز أول 10 أحرف منه للأمان
+if (process.env.DATABASE_URL) {
+    console.log("✅ DATABASE_URL is detected: ", process.env.DATABASE_URL.substring(0, 15) + "...");
+} else {
+    console.error("❌ CRITICAL ERROR: DATABASE_URL is missing from Environment Variables!");
 }
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: {
-    rejectUnauthorized: false // ضروري جداً لـ Railway
+    rejectUnauthorized: false
   }
 });
 
 module.exports = {
-  query: async (text, params) => {
-    try {
-      const res = await pool.query(text, params);
-      return res;
-    } catch (err) {
-      console.error('❌ Database Query Error:', err.message);
-      throw err;
-    }
-  },
+  query: (text, params) => pool.query(text, params),
   pool
 };
