@@ -2,125 +2,347 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>مخازن المعرفة</title>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
   <style>
+    /* إعادة تعيين القيم الأساسية */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* تحسينات عامة للجسم */
     body {
       font-family: 'Tajawal', Tahoma, Arial, sans-serif;
       margin: 0;
       padding: 0;
       background: linear-gradient(135deg, #d8f3dc, #ffffff);
       color: #333;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* قسم الترحيب */
+    /* تحسينات لقسم الترحيب */
     .hero {
       text-align: center;
-      padding: 60px 20px;
+      padding: 40px 20px 50px;
       background: #d8f3dc;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(47, 62, 70, 0.1);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(149, 213, 178, 0.1);
+      border-radius: 50%;
+      top: -150px;
+      right: -100px;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: rgba(116, 198, 157, 0.1);
+      border-radius: 50%;
+      bottom: -100px;
+      left: -50px;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
     }
 
     .hero h1 {
-      font-size: 42px;
+      font-size: clamp(28px, 7vw, 42px);
       margin-bottom: 15px;
       color: #2f3e46;
+      font-weight: 700;
+      line-height: 1.3;
+      padding: 0 10px;
     }
 
     .hero p {
-      font-size: 18px;
+      font-size: clamp(16px, 4vw, 18px);
       color: #555;
       margin-bottom: 30px;
       max-width: 500px;
       margin-left: auto;
       margin-right: auto;
-      line-height: 1.6;
+      line-height: 1.7;
+      padding: 0 15px;
     }
 
     .btn-start {
       display: inline-block;
-      padding: 12px 30px;
+      padding: 15px 35px;
       background: #95d5b2;
       color: #2f3e46;
       text-decoration: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
+      border-radius: 10px;
+      font-size: clamp(16px, 4vw, 18px);
+      font-weight: 700;
       transition: all 0.3s ease;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 10px rgba(149, 213, 178, 0.3);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .btn-start::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0%;
+      height: 100%;
+      background: #74c69d;
+      transition: all 0.3s ease;
+      z-index: -1;
     }
 
     .btn-start:hover {
-      background: #74c69d;
       color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(116, 198, 157, 0.4);
     }
 
-    /* قسم المميزات */
+    .btn-start:hover::before {
+      width: 100%;
+    }
+
+    /* تحسينات لقسم المميزات */
     .features {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      padding: 40px 15px;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: 25px;
+      padding: 50px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
       text-align: center;
     }
 
     .feature-box {
       background: white;
-      border-radius: 10px;
-      padding: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      transition: transform 0.3s;
+      border-radius: 12px;
+      padding: 25px 20px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(149, 213, 178, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #95d5b2, #74c69d);
+      transition: height 0.3s ease;
     }
 
     .feature-box:hover {
-      transform: translateY(-5px);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .feature-box:hover::before {
+      height: 6px;
     }
 
     .feature-icon {
-      font-size: 36px;
-      margin-bottom: 10px;
+      font-size: clamp(36px, 8vw, 42px);
+      margin-bottom: 15px;
       color: #2f3e46;
+      transition: transform 0.3s ease;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(149, 213, 178, 0.15);
+      border-radius: 50%;
+      margin-top: 10px;
+    }
+
+    .feature-box:hover .feature-icon {
+      transform: scale(1.1);
     }
 
     .feature-box h3 {
-      margin-bottom: 8px;
+      margin-bottom: 12px;
       color: #2f3e46;
-      font-size: 18px;
+      font-size: clamp(18px, 5vw, 20px);
+      font-weight: 700;
+      line-height: 1.4;
     }
 
     .feature-box p {
       color: #555;
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: clamp(14px, 4vw, 16px);
+      line-height: 1.7;
+      margin-top: auto;
     }
 
-    /* Responsive */
+    /* تحسينات للشريط السفلي */
+    footer {
+      background: #2f3e46;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    footer p {
+      opacity: 0.8;
+    }
+
+    /* تحسينات للاستجابة على الأجهزة المختلفة */
     @media (max-width: 768px) {
-      .hero { padding: 40px 15px; }
-      .hero h1 { font-size: 32px; }
-      .hero p { font-size: 16px; margin-bottom: 25px; }
-      .btn-start { font-size: 15px; padding: 10px 25px; }
-      .features { grid-template-columns: 1fr; gap: 15px; }
-      .feature-box { padding: 18px; }
-      .feature-icon { font-size: 32px; }
-      .feature-box h3 { font-size: 17px; }
-      .feature-box p { font-size: 14px; }
+      .hero {
+        padding: 35px 15px 45px;
+      }
+
+      .hero h1 {
+        margin-bottom: 12px;
+      }
+
+      .hero p {
+        margin-bottom: 25px;
+      }
+
+      .btn-start {
+        padding: 14px 30px;
+        width: 90%;
+        max-width: 280px;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .features {
+        padding: 40px 15px;
+        gap: 20px;
+      }
+
+      .feature-box {
+        padding: 22px 18px;
+      }
     }
 
     @media (max-width: 480px) {
-      .hero h1 { font-size: 26px; }
-      .hero p { font-size: 15px; }
-      .btn-start { width: 100%; max-width: 220px; }
-      .feature-icon { font-size: 28px; }
-      .feature-box h3 { font-size: 16px; }
-      .feature-box p { font-size: 13px; }
+      .hero {
+        padding: 30px 10px 40px;
+      }
+
+      .hero h1 {
+        font-size: 26px;
+      }
+
+      .hero p {
+        font-size: 16px;
+        padding: 0 10px;
+      }
+
+      .btn-start {
+        padding: 13px 25px;
+        font-size: 16px;
+        width: 100%;
+        max-width: 260px;
+      }
+
+      .features {
+        padding: 35px 10px;
+        gap: 15px;
+      }
+
+      .feature-box {
+        padding: 20px 15px;
+      }
+
+      .feature-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 28px;
+      }
+
+      .feature-box h3 {
+        font-size: 18px;
+      }
+
+      .feature-box p {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* تحسينات للشاشات الكبيرة */
+    @media (min-width: 1200px) {
+      .hero {
+        padding: 70px 20px 80px;
+      }
+
+      .features {
+        padding: 70px 20px;
+      }
+    }
+
+    /* تحسينات للتفاعل مع اللمس */
+    @media (hover: none) {
+      .btn-start:hover {
+        transform: none;
+        box-shadow: 0 4px 10px rgba(149, 213, 178, 0.3);
+      }
+
+      .feature-box:hover {
+        transform: none;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      }
     }
   </style>
 </head>
 <body>
   <!-- قسم الترحيب -->
   <section class="hero">
-    <h1>مخازن المعرفة</h1>
-    <p>بوابتك نحو عالم من الكتب والمعرفة الرقمية</p>
-    <a href="/login" class="btn-start">ابدأ رحلتك الآن</a>
+    <div class="hero-content">
+      <h1>مخازن المعرفة</h1>
+      <p>بوابتك نحو عالم من الكتب والمعرفة الرقمية. اكتشف مكتبة ضخمة من الكتب الإلكترونية في مختلف المجالات.</p>
+      <a href="/login" class="btn-start">ابدأ رحلتك الآن</a>
+    </div>
   </section>
 
   <!-- قسم المميزات -->
@@ -128,18 +350,53 @@
     <div class="feature-box">
       <div class="feature-icon">📚</div>
       <h3>الكتب الرقمية</h3>
-      <p>مجموعة واسعة من الكتب الإلكترونية في مختلف المجالات.</p>
+      <p>مجموعة واسعة من الكتب الإلكترونية في مختلف المجالات العلمية والأدبية والترفيهية.</p>
     </div>
     <div class="feature-box">
       <div class="feature-icon">📖</div>
       <h3>سهولة القراءة</h3>
-      <p>قارئ مدمج يوفر تجربة قراءة سلسة ومريحة.</p>
+      <p>قارئ مدمج يوفر تجربة قراءة سلسة ومريحة مع خيارات تخصيص الخطوط والخلفيات.</p>
     </div>
     <div class="feature-box">
       <div class="feature-icon">🏠</div>
       <h3>مكتبة خاصة</h3>
-      <p>احفظ كتبك المفضلة في مكتبتك الخاصة للعودة إليها في أي وقت.</p>
+      <p>احفظ كتبك المفضلة في مكتبتك الخاصة للعودة إليها في أي وقت ومن أي جهاز.</p>
     </div>
   </section>
+
+  <!-- شريط سفوي (اختياري) -->
+  <footer>
+    <p>© 2023 مخازن المعرفة. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <script>
+    // تحسينات تفاعلية بسيطة
+    document.addEventListener('DOMContentLoaded', function() {
+      // إضافة تأثير تحميل بسيط للعناصر
+      const featureBoxes = document.querySelectorAll('.feature-box');
+      
+      featureBoxes.forEach((box, index) => {
+        // تأخير بسيط لعرض العناصر بشكل متتالي
+        box.style.opacity = '0';
+        box.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+          box.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          box.style.opacity = '1';
+          box.style.transform = 'translateY(0)';
+        }, 100 + (index * 150));
+      });
+      
+      // تحسين تجربة النقر على الأجهزة المحمولة
+      const btnStart = document.querySelector('.btn-start');
+      btnStart.addEventListener('touchstart', function() {
+        this.style.transform = 'scale(0.98)';
+      });
+      
+      btnStart.addEventListener('touchend', function() {
+        this.style.transform = 'scale(1)';
+      });
+    });
+  </script>
 </body>
 </html>
