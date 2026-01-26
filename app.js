@@ -295,6 +295,11 @@ app.post('/publisher/update-delivery', isPublisher, async (req, res) => {
     } catch (err) { res.status(500).send('خطأ في تحديث الحالة'); }
 });
 
+// تأكد من وجود هذا المسار قبل أي مسار يحتوي على :id
+app.get('/publisher/add-book', isPublisher, (req, res) => {
+    res.render('publisher/add-book'); 
+});
+
 /* ---------------- لوحة الإدارة ---------------- */
 
 app.get('/admin/dashboard', isAdmin, async (req, res) => {
