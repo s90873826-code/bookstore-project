@@ -53,7 +53,20 @@ const uploadFiles = multer({
 }).fields([{ name: 'cover', maxCount: 1 }, { name: 'pdf', maxCount: 1 }]);
 
 /* ---------------- استراتيجيات الدخول ---------------- */
-
+passport.deserializeUser(async (id, done) => {
+  try {
+    const result = await db.query('SELECT * FROM Users WHERE id = $1', [id]);
+    // تأكد من وجود مستخدم قبل المحاولة
+    if (result.rows.length > 0) {
+      done(null, result.rows[0]);
+    } else {
+      done(null, false);
+    }
+  } catch (err) {
+    console.error("❌ Deserialize Error:", err.message);
+    done(err, null);
+  }
+});
 passport.serializeUser((user, done) => done(null, user.id));
 passport.deserializeUser(async (id, done) => {
   try {
