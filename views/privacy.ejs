@@ -2,53 +2,696 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>سياسة الخصوصية - مخازن المعرفة</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Tajawal', sans-serif; line-height: 1.8; color: #333; background: #f9f9f9; padding: 40px; }
-        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-        h1 { color: #2d6a4f; border-bottom: 2px solid #74c69d; padding-bottom: 10px; }
-        h2 { color: #1b4332; margin-top: 25px; }
-        p { margin-bottom: 15px; }
-        ul { margin-bottom: 15px; }
-        .back-link { display: inline-block; margin-top: 20px; color: #74c69d; text-decoration: none; font-weight: bold; }
+        /* إعادة تعيين القيم الأساسية */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: linear-gradient(135deg, #f9f9f9, #ffffff);
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            background: white;
+            padding: clamp(15px, 4vw, 20px) clamp(15px, 5vw, 30px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #2d6a4f;
+        }
+
+        .logo-icon {
+            font-size: clamp(22px, 6vw, 26px);
+            background: rgba(45, 106, 79, 0.1);
+            width: clamp(40px, 10vw, 50px);
+            height: clamp(40px, 10vw, 50px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            font-size: clamp(18px, 5vw, 22px);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: clamp(10px, 3vw, 20px);
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #2d6a4f;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: clamp(14px, 4vw, 16px);
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(45, 106, 79, 0.1);
+            color: #1b4332;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            flex: 1;
+            padding: clamp(20px, 6vw, 40px) clamp(15px, 5vw, 25px);
+            width: 100%;
+        }
+
+        .policy-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: clamp(25px, 6vw, 40px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(45, 106, 79, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .policy-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #2d6a4f, #1b4332);
+        }
+
+        /* العناوين الرئيسية */
+        h1 {
+            color: #2d6a4f;
+            border-bottom: 3px solid #74c69d;
+            padding-bottom: clamp(12px, 3vw, 20px);
+            margin-bottom: clamp(20px, 5vw, 30px);
+            font-size: clamp(26px, 7vw, 34px);
+            font-weight: 700;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .policy-icon {
+            font-size: clamp(28px, 7vw, 36px);
+            color: #2d6a4f;
+        }
+
+        .intro-text {
+            color: #555;
+            font-size: clamp(16px, 4vw, 18px);
+            margin-bottom: clamp(20px, 5vw, 30px);
+            line-height: 1.8;
+            padding: clamp(10px, 3vw, 15px);
+            background: rgba(45, 106, 79, 0.03);
+            border-radius: 12px;
+            border-right: 4px solid #74c69d;
+        }
+
+        .intro-text strong {
+            color: #2d6a4f;
+            font-weight: 700;
+        }
+
+        /* قسم التنقل السريع */
+        .quick-nav {
+            background: rgba(116, 198, 157, 0.08);
+            border-radius: 12px;
+            padding: clamp(15px, 4vw, 20px);
+            margin-bottom: clamp(25px, 6vw, 35px);
+            border: 1px solid rgba(116, 198, 157, 0.2);
+        }
+
+        .quick-nav h3 {
+            color: #2d6a4f;
+            margin-bottom: clamp(12px, 3vw, 18px);
+            font-size: clamp(18px, 5vw, 20px);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-icon {
+            font-size: clamp(18px, 5vw, 20px);
+        }
+
+        .nav-links-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .nav-link-item {
+            display: block;
+            padding: 10px 15px;
+            color: #2d6a4f;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-right: 3px solid transparent;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-link-item:hover {
+            background: rgba(116, 198, 157, 0.15);
+            border-right: 3px solid #2d6a4f;
+            transform: translateX(-5px);
+        }
+
+        /* أقسام السياسة */
+        .policy-section {
+            margin-bottom: clamp(25px, 6vw, 35px);
+            padding-bottom: clamp(15px, 4vw, 25px);
+            border-bottom: 1px solid rgba(45, 106, 79, 0.15);
+        }
+
+        .policy-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        h2 {
+            color: #1b4332;
+            margin-top: 0;
+            margin-bottom: clamp(12px, 3vw, 20px);
+            font-size: clamp(20px, 5vw, 24px);
+            font-weight: 700;
+            line-height: 1.5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-number {
+            background: #2d6a4f;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: clamp(12px, 3vw, 18px);
+            color: #444;
+            font-size: clamp(15px, 4vw, 17px);
+            line-height: 1.8;
+        }
+
+        .highlight-box {
+            background: rgba(116, 198, 157, 0.08);
+            border-radius: 12px;
+            padding: clamp(15px, 4vw, 20px);
+            margin: clamp(15px, 4vw, 20px) 0;
+            border-right: 4px solid #74c69d;
+        }
+
+        .highlight-box strong {
+            color: #2d6a4f;
+        }
+
+        /* القوائم */
+        ul {
+            margin-bottom: clamp(15px, 4vw, 20px);
+            padding-right: clamp(20px, 5vw, 30px);
+        }
+
+        li {
+            margin-bottom: clamp(8px, 2vw, 12px);
+            color: #444;
+            font-size: clamp(15px, 4vw, 16px);
+            line-height: 1.7;
+            position: relative;
+            padding-right: 25px;
+        }
+
+        li::before {
+            content: "•";
+            color: #2d6a4f;
+            font-size: 20px;
+            position: absolute;
+            right: 0;
+            top: -2px;
+        }
+
+        /* روابط العودة والإجراءات */
+        .action-links {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: clamp(15px, 4vw, 25px);
+            margin-top: clamp(30px, 7vw, 45px);
+            padding-top: clamp(20px, 5vw, 30px);
+            border-top: 1px solid rgba(45, 106, 79, 0.15);
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2d6a4f;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: clamp(16px, 4vw, 18px);
+            padding: clamp(12px, 3vw, 15px) clamp(20px, 5vw, 25px);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: rgba(45, 106, 79, 0.08);
+            border: 2px solid transparent;
+        }
+
+        .back-link:hover {
+            background: rgba(45, 106, 79, 0.15);
+            border-color: #2d6a4f;
+            transform: translateY(-3px);
+        }
+
+        .link-icon {
+            font-size: clamp(18px, 5vw, 20px);
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: clamp(16px, 4vw, 18px);
+            padding: clamp(12px, 3vw, 15px) clamp(20px, 5vw, 25px);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #2d6a4f, #1b4332);
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3);
+        }
+
+        .contact-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(45, 106, 79, 0.4);
+        }
+
+        /* تاريخ التحديث */
+        .update-info {
+            margin-top: clamp(15px, 4vw, 25px);
+            padding: clamp(12px, 3vw, 15px);
+            background: rgba(45, 106, 79, 0.05);
+            border-radius: 10px;
+            text-align: center;
+            font-size: clamp(14px, 4vw, 15px);
+            color: #666;
+            border: 1px solid rgba(45, 106, 79, 0.1);
+        }
+
+        /* تذييل الصفحة */
+        footer {
+            background: #1a4630;
+            color: white;
+            padding: clamp(20px, 5vw, 30px) 15px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            margin-bottom: clamp(10px, 3vw, 15px);
+            font-size: clamp(14px, 4vw, 15px);
+            opacity: 0.9;
+            color: white;
+        }
+
+        /* استجابة للأجهزة الصغيرة */
+        @media (max-width: 768px) {
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .nav-content {
+                justify-content: center;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-links {
+                justify-content: center;
+            }
+            
+            .nav-links-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .back-link, .contact-link {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .policy-wrapper {
+                padding: 20px 18px;
+                border-radius: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .section-number {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+            }
+            
+            .policy-section {
+                padding-bottom: 20px;
+                margin-bottom: 25px;
+            }
+            
+            li {
+                padding-right: 20px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .policy-wrapper {
+                padding: 18px 15px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+            
+            .back-link, .contact-link {
+                padding: 12px 15px;
+                font-size: 15px;
+            }
+        }
+
+        /* تحسينات للتفاعل مع اللمس */
+        @media (hover: none) {
+            .back-link:hover, .contact-link:hover, .nav-link-item:hover {
+                transform: none;
+            }
+            
+            .back-link:active, .contact-link:active, .nav-link-item:active {
+                transform: scale(0.98);
+            }
+        }
+
+        /* تحسينات للوصول */
+        a:focus-visible {
+            outline: 3px solid rgba(45, 106, 79, 0.5);
+            outline-offset: 2px;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>سياسة الخصوصية لموقع مخازن المعرفة</h1>
-        <p>نحن في <strong>مخازن المعرفة</strong> نولي خصوصيتك أهمية قصوى. توضح هذه الصفحة ماهية البيانات التي نجمعها وكيفية استخدامها، بالإضافة إلى مسؤوليات الموقع والمستخدمين.</p>
-
-        <h2>1. المعلومات التي نجمعها</h2>
-        <p>عند تسجيل الدخول عبر جوجل أو فيسبوك، نصل فقط إلى الاسم، البريد الإلكتروني، وصورة الملف الشخصي. عند طلب نسخة مطبوعة، نحفظ رقم الهاتف المسجل لتسهيل عملية التوصيل.</p>
-
-        <h2>2. كيف نستخدم معلوماتك</h2>
-        <ul>
-            <li>لإنشاء حسابك وتخصيص مكتبتك الرقمية.</li>
-            <li>للتواصل معك بخصوص طلبات النسخ المطبوعة.</li>
-            <li>لتحسين تجربة القراءة وتصفح الكتب.</li>
-            <li>لتطوير خدماتنا وضمان تجربة آمنة وسلسة لجميع المستخدمين.</li>
-        </ul>
-
-        <h2>3. حماية البيانات</h2>
-        <p>نحن لا نشارك بياناتك الشخصية مع أي طرف ثالث. جميع البيانات مشفرة ومحفوظة في قواعد بيانات آمنة، ولا يتم الوصول إليها إلا من قبل فريق الإدارة المصرح له بذلك.</p>
-
-        <h2>4. حذف البيانات</h2>
-        <p>يمكن للمستخدم طلب حذف حسابه وبياناته تماماً من خلال التواصل مع الإدارة عبر البريد الإلكتروني. بعد الحذف، لن يحتفظ الموقع بأي نسخة من بيانات المستخدم.</p>
-
-        <h2>5. مسؤولية المحتوى المنشور</h2>
-        <p>
-            يتحمل الكُتّاب والناشرون المسؤولية الكاملة عن المحتوى الذي ينشرونه عبر المنصة، سواء كان نصوصًا، صورًا، أو أي مواد أخرى. 
-            <strong>مخازن المعرفة</strong> يتبرأ من أي مسؤولية قانونية أو أخلاقية عن هذا المحتوى، إلا في حال كان مخالفًا للدين وللقوانين أو يتضمن مواد غير أخلاقية أو غير مقبولة (مثل خطاب الكراهية، المواد الإباحية، أو أي محتوى يضر بالآخرين).
-        </p>
-        <p>
-            يحق لإدارة الموقع إزالة أي محتوى مخالف دون إشعار مسبق، وحظر الحسابات التي تنشر مواد غير مقبولة حفاظًا على بيئة آمنة لجميع المستخدمين.
-        </p>
-
-        <h2>6. تحديثات السياسة</h2>
-        <p>قد نقوم بتحديث سياسة الخصوصية من وقت لآخر بما يتناسب مع التغييرات التقنية أو القانونية. سيتم إعلام المستخدمين بأي تحديثات جوهرية عبر البريد الإلكتروني أو إشعار داخل الموقع.</p>
-
-        <a href="/" class="back-link">← العودة للرئيسية</a>
+    <!-- شريط التنقل -->
+    <div class="navbar">
+        <div class="nav-content">
+            <a href="/" class="logo">
+                <div class="logo-icon">📚</div>
+                <span class="logo-text">مخازن المعرفة</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="/">الرئيسية</a>
+                <a href="/privacy" class="active">الخصوصية</a>
+                <a href="/terms">الشروط</a>
+                <a href="/contact">اتصل بنا</a>
+            </div>
+        </div>
     </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <div class="policy-wrapper">
+            <h1><span class="policy-icon">🔒</span> سياسة الخصوصية لموقع مخازن المعرفة</h1>
+            
+            <p class="intro-text">
+                نحن في <strong>مخازن المعرفة</strong> نولي خصوصيتك أهمية قصوى. توضح هذه الصفحة ماهية البيانات التي نجمعها وكيفية استخدامها، بالإضافة إلى مسؤوليات الموقع والمستخدمين.
+            </p>
+            
+            <!-- تنقل سريع -->
+            <div class="quick-nav">
+                <h3><span class="nav-icon">🔍</span> التنقل السريع</h3>
+                <div class="nav-links-list">
+                    <a href="#section1" class="nav-link-item">المعلومات التي نجمعها</a>
+                    <a href="#section2" class="nav-link-item">كيف نستخدم معلوماتك</a>
+                    <a href="#section3" class="nav-link-item">حماية البيانات</a>
+                    <a href="#section4" class="nav-link-item">حذف البيانات</a>
+                    <a href="#section5" class="nav-link-item">مسؤولية المحتوى</a>
+                    <a href="#section6" class="nav-link-item">تحديثات السياسة</a>
+                </div>
+            </div>
+            
+            <!-- الأقسام الرئيسية -->
+            <div id="section1" class="policy-section">
+                <h2><span class="section-number">1</span> المعلومات التي نجمعها</h2>
+                <p>عند تسجيل الدخول عبر جوجل أو فيسبوك، نصل فقط إلى الاسم، البريد الإلكتروني، وصورة الملف الشخصي. عند طلب نسخة مطبوعة، نحفظ رقم الهاتف المسجل لتسهيل عملية التوصيل.</p>
+                <div class="highlight-box">
+                    <p><strong>ملاحظة هامة:</strong> نحن لا نجمع أي معلومات مالية أو حساسة أخرى. جميع عمليات الدفع تتم عبر بوابات دفع آمنة تابعة لجهات خارجية.</p>
+                </div>
+            </div>
+            
+            <div id="section2" class="policy-section">
+                <h2><span class="section-number">2</span> كيف نستخدم معلوماتك</h2>
+                <ul>
+                    <li>لإنشاء حسابك وتخصيص مكتبتك الرقمية.</li>
+                    <li>للتواصل معك بخصوص طلبات النسخ المطبوعة.</li>
+                    <li>لتحسين تجربة القراءة وتصفح الكتب.</li>
+                    <li>لتطوير خدماتنا وضمان تجربة آمنة وسلسة لجميع المستخدمين.</li>
+                    <li>لإرسال تحديثات مهمة حول الخدمة (يمكنك إلغاء الاشتراك في أي وقت).</li>
+                </ul>
+            </div>
+            
+            <div id="section3" class="policy-section">
+                <h2><span class="section-number">3</span> حماية البيانات</h2>
+                <p>نحن لا نشارك بياناتك الشخصية مع أي طرف ثالث. جميع البيانات مشفرة ومحفوظة في قواعد بيانات آمنة، ولا يتم الوصول إليها إلا من قبل فريق الإدارة المصرح له بذلك.</p>
+                <p>نستخدم تقنيات تشفير متقدمة (SSL/TLS) لحماية البيانات المنقولة بين جهازك وخوادمنا، ونقوم بتحديث أنظمتنا الأمنية بانتظام للحماية من التهديدات الحديثة.</p>
+            </div>
+            
+            <div id="section4" class="policy-section">
+                <h2><span class="section-number">4</span> حذف البيانات</h2>
+                <p>يمكن للمستخدم طلب حذف حسابه وبياناته تماماً من خلال التواصل مع الإدارة عبر البريد الإلكتروني. بعد الحذف، لن يحتفظ الموقع بأي نسخة من بيانات المستخدم.</p>
+                <div class="highlight-box">
+                    <p><strong>عملية الحذف:</strong> تتم عملية الحذف الكامل خلال 72 ساعة من طلب المستخدم، وسيتم إرسال تأكيد بالبريد الإلكتروني عند اكتمال العملية.</p>
+                </div>
+            </div>
+            
+            <div id="section5" class="policy-section">
+                <h2><span class="section-number">5</span> مسؤولية المحتوى المنشور</h2>
+                <p>يتحمل الكُتّاب والناشرون المسؤولية الكاملة عن المحتوى الذي ينشرونه عبر المنصة، سواء كان نصوصًا، صورًا، أو أي مواد أخرى.</p>
+                <p><strong>مخازن المعرفة</strong> يتبرأ من أي مسؤولية قانونية أو أخلاقية عن هذا المحتوى، إلا في حال كان مخالفًا للدين وللقوانين أو يتضمن مواد غير أخلاقية أو غير مقبولة (مثل خطاب الكراهية، المواد الإباحية، أو أي محتوى يضر بالآخرين).</p>
+                <p>يحق لإدارة الموقع إزالة أي محتوى مخالف دون إشعار مسبق، وحظر الحسابات التي تنشر مواد غير مقبولة حفاظًا على بيئة آمنة لجميع المستخدمين.</p>
+            </div>
+            
+            <div id="section6" class="policy-section">
+                <h2><span class="section-number">6</span> تحديثات السياسة</h2>
+                <p>قد نقوم بتحديث سياسة الخصوصية من وقت لآخر بما يتناسب مع التغييرات التقنية أو القانونية. سيتم إعلام المستخدمين بأي تحديثات جوهرية عبر البريد الإلكتروني أو إشعار داخل الموقع.</p>
+                <p>نشجع المستخدمين على مراجعة هذه الصفحة بانتظام للاطلاع على أي تغييرات. استمرار استخدامك للخدمة بعد أي تحديث يعني موافقتك على الشروط المحدثة.</p>
+            </div>
+            
+            <!-- تاريخ التحديث -->
+            <div class="update-info">
+                <p><strong>آخر تحديث:</strong> ١ يناير ٢٠٢٦</p>
+            </div>
+            
+            <!-- روابط الإجراءات -->
+            <div class="action-links">
+                <a href="/" class="back-link">
+                    <span class="link-icon">←</span>
+                    <span>العودة للرئيسية</span>
+                </a>
+                <a href="/contact" class="contact-link">
+                    <span class="link-icon">📧</span>
+                    <span>تواصل معنا للاستفسارات</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <p>جميع الحقوق محفوظة &copy; 2026 مخازن المعرفة</p>
+            <p>الالتزام بخصوصيتك وأمان بياناتك هو أولويتنا الأولى</p>
+        </div>
+    </footer>
+
+    <script>
+        // تحسينات تفاعلية لتحسين تجربة المستخدم على الهواتف
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل متدرج للصفحة
+            const policyWrapper = document.querySelector('.policy-wrapper');
+            policyWrapper.style.opacity = '0';
+            policyWrapper.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                policyWrapper.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                policyWrapper.style.opacity = '1';
+                policyWrapper.style.transform = 'translateY(0)';
+            }, 150);
+            
+            // تحميل متدرج للأقسام
+            const policySections = document.querySelectorAll('.policy-section');
+            policySections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(15px)';
+                
+                setTimeout(() => {
+                    section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, 200 + (index * 150));
+            });
+            
+            // تنقل سلس إلى الأقسام
+            const navLinks = document.querySelectorAll('.nav-link-item');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // إضافة تأثير للرابط النشط
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+            
+            // تتبع القسم النشط أثناء التمرير
+            const sectionElements = document.querySelectorAll('.policy-section');
+            const observerOptions = {
+                root: null,
+                rootMargin: '-20% 0px -70% 0px',
+                threshold: 0
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            sectionElements.forEach(section => observer.observe(section));
+            
+            // تحسين تجربة النقر على الأجهزة المحمولة
+            const actionLinks = document.querySelectorAll('.back-link, .contact-link, .nav-link-item');
+            actionLinks.forEach(link => {
+                link.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.97)';
+                });
+                
+                link.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // إضافة تأثير للقسم عند التمرير إليه
+            const highlightSection = (sectionId) => {
+                const section = document.querySelector(sectionId);
+                if (section) {
+                    section.style.transition = 'all 0.3s ease';
+                    section.style.backgroundColor = 'rgba(116, 198, 157, 0.05)';
+                    
+                    setTimeout(() => {
+                        section.style.backgroundColor = '';
+                    }, 1000);
+                }
+            };
+            
+            // إضافة تأثير للأيقونة عند تحميل الصفحة
+            setTimeout(() => {
+                const logoIcon = document.querySelector('.logo-icon');
+                logoIcon.style.transition = 'transform 0.4s ease';
+                logoIcon.style.transform = 'scale(1.1) rotate(5deg)';
+                
+                setTimeout(() => {
+                    logoIcon.style.transform = 'scale(1) rotate(0deg)';
+                }, 400);
+            }, 500);
+        });
+    </script>
 </body>
 </html>
