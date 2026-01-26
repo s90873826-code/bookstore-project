@@ -248,6 +248,10 @@ app.get('/pdf-stream/:id', async (req, res) => {
     }
 });
 
+app.get('/publisher/add-book', isPublisher, (req, res) => {
+    res.render('publisher/add-book'); 
+});
+
 // عرض صفحة إضافة كتاب
 app.post('/publisher/add-book', isPublisher, uploadFiles, async (req, res) => {
   try {
@@ -293,11 +297,6 @@ app.post('/publisher/update-delivery', isPublisher, async (req, res) => {
         await db.query('UPDATE Orders SET delivery_status = $1 WHERE id = $2', [newStatus, orderId]);
         res.redirect('/publisher/dashboard');
     } catch (err) { res.status(500).send('خطأ في تحديث الحالة'); }
-});
-
-// تأكد من وجود هذا المسار قبل أي مسار يحتوي على :id
-app.get('/publisher/add-book', isPublisher, (req, res) => {
-    res.render('publisher/add-book'); 
 });
 
 /* ---------------- لوحة الإدارة ---------------- */
