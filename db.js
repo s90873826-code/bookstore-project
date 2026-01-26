@@ -1,20 +1,23 @@
 const { Pool } = require('pg');
 
-// طباعة الرابط (للتأكد فقط) - سيظهر في اللوجز أول 10 أحرف منه للأمان
-if (process.env.DATABASE_URL) {
-    console.log("✅ DATABASE_URL is detected: ", process.env.DATABASE_URL.substring(0, 15) + "...");
-} else {
-    console.error("❌ CRITICAL ERROR: DATABASE_URL is missing from Environment Variables!");
-}
-
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: {
-    rejectUnauthorized: false
-  }
+    // إذا وجد الرابط السحابي يستخدمه، وإلا سيطبع خطأ واضحاً
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false
+    }
+});
+
+// اختبار الاتصال فور تشغيل السيرفر
+pool.connect((err, client, release) => {
+    if (err) {
+        return console.error('❌ Database connection FAIL:', err.message);
+    }
+    console.log('✅ Database connection SUCCESS');
+    release();
 });
 
 module.exports = {
-  query: (text, params) => pool.query(text, params),
-  pool
+    query: (text, params) => pool.query(text, params),
+    pool: pool
 };
