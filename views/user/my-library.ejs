@@ -27,52 +27,95 @@
         }
 
         /* زر القائمة الجانبية (هامبورجر) */
-        /* زر القائمة */
-        .menu-toggle{
-        display:none;
-        position:fixed;
-        top:15px;
-        right:15px;
-        width:42px;
-        height:42px;
-        background:#fff;
-        border-radius:10px;
-        z-index:2001;
-        cursor:pointer;
-        border:1px solid #74c69d;
-        display:flex;
-        flex-direction:column;
-        align-items:center;
-        justify-content:center;
-        gap:6px
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #D7E7D0, #ffffff);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            z-index: 1002;
+            cursor: pointer;
+            border: 2px solid rgba(116, 198, 157, 0.3);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
-        .menu-toggle span{
-        width:22px;
-        height:3px;
-        background:#2f3e46;
-        border-radius:3px;
-        transition:.3s
+
+        .menu-toggle span {
+            width: 22px;
+            height: 3px;
+            background: #2f3e46;
+            border-radius: 3px;
+            transition: 0.3s;
+            display: block;
         }
-        .menu-toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
-        .menu-toggle.active span:nth-child(2){opacity:0}
-        .menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* طبقة التعتيم */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay.active {
+            display: block;
+            opacity: 1;
+        }
 
         /* القائمة الجانبية */
-        .sidebar-menu{
-        position:fixed;
-        top:0;
-        right:-100%;
-        width:280px;
-        height:100%;
-        background:#fff;
-        z-index:2000;
-        transition:.3s;
-        box-shadow:-5px 0 20px rgba(0,0,0,.15);
-        display:flex;
-        flex-direction:column
+        .sidebar-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100%;
+            background: linear-gradient(180deg, #ffffff, #f8faf9);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            border-left: 3px solid #74c69d;
         }
-        .sidebar-menu.open{right:0}
 
+        .sidebar-menu.open {
+            right: 0;
+        }
+
+        /* محتوى القائمة الجانبية */
+        .sidebar-header {
+            padding: 25px 20px;
+            background: linear-gradient(135deg, #D7E7D0, rgba(116, 198, 157, 0.1));
+            border-bottom: 2px solid rgba(116, 198, 157, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
 
         .sidebar-logo {
             font-size: 28px;
@@ -178,6 +221,8 @@
             align-items: center;
             gap: 15px;
             flex-wrap: wrap;
+            width: 100%;
+            justify-content: space-between;
         }
 
         .logo {
@@ -725,7 +770,6 @@
             .sidebar-menu {
                 width: 85%;
                 max-width: 280px;
-                right: -100%;
             }
 
             .menu-toggle {
@@ -843,6 +887,9 @@
         <span></span>
     </button>
 
+    <!-- طبقة التعتيم -->
+    <div class="overlay" id="overlay"></div>
+
     <!-- القائمة الجانبية -->
     <div class="sidebar-menu" id="sidebarMenu">
         <div class="sidebar-header">
@@ -865,9 +912,6 @@
         </div>
     </div>
 
-    <!-- طبقة التعتيم -->
-    <div class="overlay" id="overlay"></div>
-
     <!-- شريط التنقل -->
     <div class="navbar">
         <div class="nav-content">
@@ -876,10 +920,10 @@
                 <span class="logo-text">مخازن المعرفة</span>
             </a>
             
-            <ul class="sidebar-nav">
-                <li><a href="/home">🏠 الرئيسية</a></li>
-                <li><a href="/my-library" class="active">📖 مكتبتي</a></li>
-                <li><a href="/logout">🚪 تسجيل الخروج</a></li>
+            <ul class="nav-links">
+                <li><a href="/home"><span class="nav-icon">🏠</span> الرئيسية</a></li>
+                <li><a href="/my-library" class="active"><span class="nav-icon">📖</span> مكتبتي</a></li>
+                <li><a href="/logout"><span class="nav-icon">🚪</span> تسجيل الخروج</a></li>
             </ul>
         </div>
     </div>
@@ -1122,7 +1166,6 @@
         // إغلاق القائمة عند النقر على رابط
         document.querySelectorAll('.sidebar-nav a').forEach(link => {
             link.addEventListener('click', function(e) {
-                // إذا كان الرابط يشير إلى صفحة أخرى، أغلق القائمة
                 if (this.getAttribute('href') && !this.getAttribute('href').startsWith('#')) {
                     closeMenu();
                 }
@@ -1136,7 +1179,7 @@
             }
         });
 
-        // إغلاق القائمة عند النقر خارجها (على المحتوى الرئيسي)
+        // إغلاق القائمة عند النقر خارجها
         document.addEventListener('click', function(e) {
             if (sidebarMenu.classList.contains('open') && 
                 !sidebarMenu.contains(e.target) && 
@@ -1160,7 +1203,6 @@
             sidebarMenu.classList.add('open');
             overlay.classList.add('active');
             menuToggle.classList.add('active');
-            // لا نحرك الصفحة، فقط نفتح القائمة
         }
 
         function closeMenu() {
@@ -1179,7 +1221,7 @@
             });
         }
 
-        // تحسينات تفاعلية لتحسين تجربة المستخدم على الهواتف
+        // تحسينات تفاعلية
         document.addEventListener('DOMContentLoaded', function() {
             // تحميل متدرج للصفحة
             const sections = document.querySelectorAll('.section');
@@ -1258,9 +1300,8 @@
             bookCards.forEach(card => {
                 switch(filterType) {
                     case 'recent':
-                        // تصفية حسب التاريخ (هذا مثال مبسط)
+                        // تصفية حسب التاريخ
                         card.style.display = 'flex';
-                        // في التطبيق الحقيقي، سيكون هناك منطق أكثر تعقيداً
                         break;
                     case 'all':
                     default:
