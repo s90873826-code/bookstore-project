@@ -11,15 +11,29 @@ const path = require('path');
 const app = express();
 const fs = require('fs');
 
-// التأكد من وجود مجلدات الرفع
-const dirs = ['uploads/covers', 'uploads/pdfs'];
-dirs.forEach(dir => {
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-    console.log(`📁 Created directory: ${dir}`);
-  }
+// التأكد من أن المجلدات موجودة داخل الـ Volume عند تشغيل السيرفر
+const uploadDir = path.join(__dirname, 'uploads');
+const coversDir = path.join(uploadDir, 'covers');
+const pdfsDir = path.join(uploadDir, 'pdfs');
+
+[uploadDir, coversDir, pdfsDir].forEach(dir => {
+    if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+    }
 });
 
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        if (file.fieldname === 'cover') cb(null, 'uploads/covers');
+        else if (file.fieldname === 'pdf') cb(null, 'uploads/pdfs');
+    },
+    filename: (req, file, cb) => {
+        // إضافة طابع زمني لضمان عدم تكرار الأسماء
+        cb(null, Date.now() + '-' + file.originalname);
+    }
+});
+
+const upload = multer({ storage: storage });
 // 1. الإعدادات الأساسية
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -235,18 +249,25 @@ app.get('/pdf-stream/:id', async (req, res) => {
 });
 
 // عرض صفحة إضافة كتاب
-app.get('/publisher/add-book', isPublisher, (req, res) => {
-    res.render('publisher/add-book');
-});
-
 app.post('/publisher/add-book', isPublisher, uploadFiles, async (req, res) => {
   try {
     const { title, description, price_print, price_pdf } = req.body;
+    
+    // استخراج أسماء الملفات فقط
     const coverFile = req.files['cover'] ? req.files['cover'][0].filename : null;
     const pdfFile = req.files['pdf'] ? req.files['pdf'][0].filename : null;
-    await db.query(`INSERT INTO Books (title, description, price_print, price_pdf, cover, pdf, publisher_id) VALUES ($1, $2, $3, $4, $5, $6, $7)`, [title, description, price_print || null, price_pdf || null, coverFile, pdfFile, req.user.id]);
+
+    await db.query(
+      `INSERT INTO Books (title, description, price_print, price_pdf, cover, pdf, publisher_id) 
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`, 
+      [title, description, price_print || null, price_pdf || null, coverFile, pdfFile, req.user.id]
+    );
+
     res.redirect('/publisher/dashboard');
-  } catch (err) { res.status(500).send("خطأ في إضافة الكتاب"); }
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("خطأ في إضافة الكتاب");
+  }
 });
 
 // --- 1. مسار حذف الكتاب ---
