@@ -2,210 +2,891 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title><%= book.title %> - تفاصيل الكتاب</title>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* إعادة تعيين القيم الأساسية */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: 'Tajawal', Tahoma, Arial, sans-serif;
-      background: #f4f6f9;
+      background: linear-gradient(135deg, #f4f6f9, #ffffff);
       margin: 0;
+      color: #2f3e46;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+    }
+
+    /* شريط التنقل */
+    .navbar {
+      background: white;
+      padding: clamp(15px, 4vw, 20px) clamp(15px, 5vw, 30px);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
       color: #2f3e46;
     }
 
+    .logo-icon {
+      font-size: clamp(22px, 6vw, 26px);
+      background: rgba(116, 198, 157, 0.1);
+      width: clamp(40px, 10vw, 50px);
+      height: clamp(40px, 10vw, 50px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text {
+      font-size: clamp(18px, 5vw, 22px);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(10px, 3vw, 20px);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #2f3e46;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: clamp(14px, 4vw, 16px);
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(116, 198, 157, 0.1);
+      color: #1b4332;
+    }
+
+    /* الحاوية الرئيسية */
     .container {
-      max-width: 1100px;
-      margin: 40px auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      background: #fff;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    .book-cover img {
       width: 100%;
-      max-height: 500px;
-      object-fit: cover;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      max-width: 1200px;
+      margin: clamp(20px, 5vw, 40px) auto;
+      padding: 0 clamp(15px, 4vw, 25px);
+    }
+
+    /* محتوى الكتاب */
+    .book-content {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid rgba(168, 198, 159, 0.2);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    @media (min-width: 992px) {
+      .book-content {
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(25px, 5vw, 40px);
+      }
+    }
+
+    /* قسم غلاف الكتاب */
+    .book-cover {
+      padding: clamp(20px, 5vw, 30px);
+      background: linear-gradient(135deg, rgba(116, 198, 157, 0.05), rgba(168, 198, 159, 0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(168, 198, 159, 0.2);
+    }
+
+    @media (min-width: 992px) {
+      .book-cover {
+        border-bottom: none;
+        border-left: 1px solid rgba(168, 198, 159, 0.2);
+      }
+    }
+
+    .cover-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .cover-image {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
       border: 4px solid #A8C69F;
+      transition: transform 0.3s ease;
     }
 
-    .book-info h2 {
-      margin-bottom: 15px;
-      font-size: 28px;
+    .cover-image:hover {
+      transform: scale(1.02);
     }
 
-    .book-info p {
-      margin: 10px 0;
+    .cover-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: rgba(116, 198, 157, 0.9);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* قسم معلومات الكتاب */
+    .book-info {
+      padding: clamp(25px, 6vw, 40px);
+    }
+
+    .book-header {
+      margin-bottom: clamp(20px, 5vw, 30px);
+      border-bottom: 2px solid rgba(116, 198, 157, 0.2);
+      padding-bottom: clamp(15px, 4vw, 25px);
+    }
+
+    .book-title {
+      font-size: clamp(26px, 7vw, 34px);
+      color: #2f3e46;
+      margin-bottom: clamp(10px, 3vw, 15px);
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .book-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(15px, 4vw, 25px);
+      margin-bottom: clamp(15px, 4vw, 20px);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       color: #555;
-      line-height: 1.6;
+      font-size: clamp(15px, 4vw, 16px);
     }
 
-    .purchase-box {
-      margin-top: 25px;
-      padding: 20px;
-      background: #f9f9f9;
-      border-radius: 10px;
-      border: 1px solid #D7E7D0;
+    .meta-icon {
+      font-size: clamp(18px, 5vw, 20px);
+      color: #74c69d;
+    }
+
+    .book-description {
+      color: #444;
+      font-size: clamp(16px, 4vw, 17px);
+      line-height: 1.8;
+      margin-bottom: clamp(20px, 5vw, 30px);
+      padding: clamp(15px, 4vw, 20px);
+      background: rgba(116, 198, 157, 0.05);
+      border-radius: 12px;
+      border-right: 4px solid #74c69d;
+    }
+
+    /* قسم خيارات الشراء */
+    .purchase-section {
+      margin-top: clamp(25px, 6vw, 35px);
+    }
+
+    .section-title {
+      font-size: clamp(20px, 5vw, 24px);
+      color: #2f3e46;
+      margin-bottom: clamp(15px, 4vw, 25px);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      font-size: clamp(22px, 6vw, 26px);
+      color: #74c69d;
     }
 
     .purchase-options {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: clamp(20px, 5vw, 30px);
     }
 
+    @media (min-width: 768px) {
+      .purchase-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* بطاقة خيار الشراء */
     .option-card {
-      background: #fff;
-      border: 1px solid #D7E7D0;
-      border-radius: 10px;
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      background: white;
+      border-radius: 16px;
+      padding: clamp(20px, 5vw, 25px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      border: 2px solid rgba(215, 231, 208, 0.5);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
     }
 
-    .option-card h3 {
-      margin-bottom: 10px;
+    .option-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      border-color: #74c69d;
     }
 
-    .option-card p {
-      margin-bottom: 10px;
-      color: #2563eb;
-      font-weight: bold;
+    .option-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #74c69d, #52b788);
     }
 
-    .option-card form {
+    .option-header {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: clamp(15px, 4vw, 20px);
+      flex-wrap: wrap;
       gap: 10px;
     }
 
-    .option-card input[type="tel"] {
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 14px;
+    .option-title {
+      font-size: clamp(18px, 5vw, 20px);
+      color: #2f3e46;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .option-card button {
-      padding: 12px 20px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: bold;
-      background: #74c69d;
-      color: #fff;
-      transition: background 0.3s;
+    .option-icon {
+      font-size: clamp(20px, 5vw, 22px);
+      color: #74c69d;
     }
 
-    .option-card button:hover {
-      background: #52b788;
+    .option-price {
+      background: linear-gradient(135deg, #74c69d, #52b788);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-size: clamp(18px, 5vw, 20px);
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(116, 198, 157, 0.3);
     }
 
-    .note {
-      font-size: 13px;
+    .option-form {
+      margin-top: clamp(15px, 4vw, 20px);
+    }
+
+    .form-group {
+      margin-bottom: clamp(15px, 4vw, 20px);
+    }
+
+    .phone-input {
+      width: 100%;
+      padding: clamp(14px, 4vw, 16px);
+      border: 2px solid rgba(116, 198, 157, 0.3);
+      border-radius: 12px;
+      font-size: clamp(15px, 4vw, 16px);
+      font-family: 'Tajawal', sans-serif;
+      transition: all 0.3s ease;
+      background: #f9f9f9;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .phone-input:focus {
+      outline: none;
+      border-color: #74c69d;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(116, 198, 157, 0.2);
+    }
+
+    .phone-input::placeholder {
+      color: #888;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    .input-note {
+      font-size: clamp(13px, 3vw, 14px);
       color: #666;
-      margin-top: 5px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .back-btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 10px 18px;
-      background: #95d5b2;
+    .note-icon {
+      font-size: clamp(14px, 3vw, 15px);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: clamp(15px, 4vw, 18px);
+      background: linear-gradient(135deg, #74c69d, #52b788);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: clamp(16px, 4vw, 18px);
+      font-weight: 700;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(116, 198, 157, 0.3);
+    }
+
+    .submit-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: width 0.4s ease;
+      z-index: 1;
+    }
+
+    .submit-btn:hover::before {
+      width: 100%;
+    }
+
+    .submit-btn span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-icon {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(18px, 5vw, 20px);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(116, 198, 157, 0.4);
+    }
+
+    .option-note {
+      font-size: clamp(14px, 3vw, 15px);
+      color: #666;
+      margin-top: clamp(12px, 3vw, 15px);
+      padding: clamp(10px, 3vw, 12px);
+      background: rgba(116, 198, 157, 0.05);
+      border-radius: 8px;
+      border-right: 3px solid #74c69d;
+    }
+
+    /* قسم الإجراءات الإضافية */
+    .action-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(15px, 4vw, 25px);
+      margin-top: clamp(25px, 6vw, 35px);
+      padding-top: clamp(20px, 5vw, 30px);
+      border-top: 1px solid rgba(116, 198, 157, 0.2);
+    }
+
+    .back-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       color: #2f3e46;
       text-decoration: none;
-      border-radius: 8px;
-      font-size: 14px;
-      transition: background 0.3s;
+      font-weight: 700;
+      font-size: clamp(16px, 4vw, 18px);
+      padding: clamp(12px, 3vw, 15px) clamp(20px, 5vw, 25px);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      background: rgba(116, 198, 157, 0.1);
+      border: 2px solid transparent;
     }
 
-    .back-btn:hover {
-      background: #74c69d;
-      color: #fff;
+    .back-link:hover {
+      background: rgba(116, 198, 157, 0.2);
+      border-color: #74c69d;
+      transform: translateY(-3px);
     }
 
-    /* Responsive */
-    @media (max-width: 992px) {
+    .library-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: clamp(16px, 4vw, 18px);
+      padding: clamp(12px, 3vw, 15px) clamp(20px, 5vw, 25px);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #2f3e46, #1b4332);
+      box-shadow: 0 4px 15px rgba(47, 62, 70, 0.3);
+    }
+
+    .library-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(47, 62, 70, 0.4);
+    }
+
+    .link-icon {
+      font-size: clamp(18px, 5vw, 20px);
+    }
+
+    /* تذييل الصفحة */
+    footer {
+      background: #1a4630;
+      color: white;
+      padding: clamp(20px, 5vw, 30px) 15px;
+      text-align: center;
+      margin-top: clamp(40px, 8vw, 60px);
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    footer p {
+      margin-bottom: clamp(10px, 3vw, 15px);
+      font-size: clamp(14px, 4vw, 15px);
+      opacity: 0.9;
+    }
+
+    /* استجابة للأجهزة الصغيرة */
+    @media (max-width: 768px) {
+      .navbar {
+        justify-content: center;
+        text-align: center;
+      }
+      
+      .nav-content {
+        justify-content: center;
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .nav-links {
+        justify-content: center;
+      }
+      
+      .book-cover {
+        padding: 20px 15px;
+      }
+      
+      .book-info {
+        padding: 25px 20px;
+      }
+      
+      .option-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      
+      .action-links {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .back-link, .library-link {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .book-content {
+        border-radius: 16px;
+      }
+      
+      .cover-image {
+        border-width: 3px;
+      }
+      
+      .book-title {
+        font-size: 24px;
+      }
+      
+      .meta-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+      }
+      
+      .option-card {
+        padding: 18px 15px;
+      }
+      
+      .submit-btn {
+        padding: 14px 12px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 360px) {
       .container {
-        grid-template-columns: 1fr;
-        padding: 20px;
+        padding: 0 10px;
       }
-      .book-cover img {
-        max-height: 400px;
+      
+      .book-cover, .book-info {
+        padding: 15px 12px;
       }
-    }
-
-    @media (max-width: 576px) {
-      .container {
-        margin: 20px;
-        padding: 15px;
-      }
-      .book-info h2 {
-        font-size: 22px;
-      }
-      .option-card button {
+      
+      .phone-input {
+        padding: 12px 10px;
         font-size: 14px;
-        padding: 10px;
       }
+    }
+
+    /* تحسينات للتفاعل مع اللمس */
+    @media (hover: none) {
+      .option-card:hover {
+        transform: none;
+      }
+      
+      .option-card:active {
+        transform: scale(0.98);
+      }
+      
+      .submit-btn:hover {
+        transform: none;
+      }
+      
+      .submit-btn:active {
+        transform: scale(0.98);
+      }
+      
+      .back-link:hover, .library-link:hover {
+        transform: none;
+      }
+      
+      .back-link:active, .library-link:active {
+        transform: scale(0.98);
+      }
+    }
+
+    /* تحسينات للوصول */
+    input:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid rgba(116, 198, 157, 0.5);
+      outline-offset: 2px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="book-cover">
-      <% if (book.cover) { %>
-        <img src="/uploads/covers/<%= book.cover %>" alt="غلاف الكتاب">
-      <% } else { %>
-        <img src="https://via.placeholder.com/400x300?text=No+Cover" alt="غلاف غير متوفر">
-      <% } %>
+  <!-- شريط التنقل -->
+  <div class="navbar">
+    <div class="nav-content">
+      <a href="/" class="logo">
+        <div class="logo-icon">📚</div>
+        <span class="logo-text">مخازن المعرفة</span>
+      </a>
+      
+      <div class="nav-links">
+        <a href="/">الرئيسية</a>
+        <a href="/library">مكتبتي</a>
+        <a href="/store">المتجر</a>
+        <a href="/contact">اتصل بنا</a>
+      </div>
     </div>
+  </div>
 
-    <div class="book-info">
-      <h2><%= book.title %></h2>
-      <p>👤 الناشر: <%= book.publisher_name %></p>
-      <p><%= book.description %></p>
-
-      <div class="purchase-box">
-        <div class="purchase-options">
-          <% if (book.price_print && book.price_print > 0) { %>
-            <div class="option-card">
-              <h3>📦 النسخة المطبوعة</h3>
-              <p>السعر: <%= book.price_print %> دينار</p>
-              <form action="/order" method="POST">
-                <input type="hidden" name="book_id" value="<%= book.id %>">
-                <input type="hidden" name="type" value="print">
-                <!-- إدخال رقم الهاتف: أرقام فقط وطول 10 أو 11 -->
-                <input type="tel" name="phone_number" 
-                       placeholder="📱 أدخل رقم هاتفك (10 أو 11 رقم)" 
-                       pattern="[0-9]{10,11}" 
-                       minlength="10" maxlength="11" 
-                       required>
-                <button type="submit">اطلب الآن</button>
-              </form>
-              <div class="note">سيتم تحويل طلبك للناشر للتواصل معك وتوصيل النسخة</div>
-            </div>
+  <!-- المحتوى الرئيسي -->
+  <div class="container">
+    <div class="book-content">
+      <!-- قسم غلاف الكتاب -->
+      <div class="book-cover">
+        <div class="cover-wrapper">
+          <% if (book.cover) { %>
+            <img src="/uploads/covers/<%= book.cover %>" alt="غلاف الكتاب: <%= book.title %>" class="cover-image">
+          <% } else { %>
+            <img src="https://via.placeholder.com/400x300?text=No+Cover" alt="غلاف غير متوفر" class="cover-image">
           <% } %>
-
-          <% if (book.pdf && book.price_pdf !== null) { %>
-            <div class="option-card">
-              <h3>💻 نسخة PDF رقمية</h3>
-              <p>السعر: <%= book.price_pdf %> دينار</p>
-              <form action="/pay/pdf" method="POST">
-                <input type="hidden" name="book_id" value="<%= book.id %>">
-                <button type="submit">شراء وقراءة الآن 💳</button>
-              </form>
-              <div class="note">دفع إلكتروني آمن - ستحصل على الكتاب فوراً في مكتبتك</div>
-            </div>
+          
+          <% if (book.price_print && book.price_print > 0) { %>
+            <div class="cover-badge">📦 نسخة مطبوعة</div>
           <% } %>
         </div>
       </div>
 
-      <a href="/home" class="back-btn">⬅ العودة للمتجر</a>
+      <!-- قسم معلومات الكتاب -->
+      <div class="book-info">
+        <div class="book-header">
+          <h1 class="book-title"><%= book.title %></h1>
+          
+          <div class="book-meta">
+            <div class="meta-item">
+              <span class="meta-icon">👤</span>
+              <span>الناشر: <%= book.publisher_name %></span>
+            </div>
+            
+            <% if (book.pages) { %>
+            <div class="meta-item">
+              <span class="meta-icon">📄</span>
+              <span><%= book.pages %> صفحة</span>
+            </div>
+            <% } %>
+            
+            <% if (book.category) { %>
+            <div class="meta-item">
+              <span class="meta-icon">🏷️</span>
+              <span><%= book.category %></span>
+            </div>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="book-description">
+          <%= book.description %>
+        </div>
+
+        <!-- قسم خيارات الشراء -->
+        <div class="purchase-section">
+          <h2 class="section-title">
+            <span class="section-icon">🛒</span>
+            خيارات الشراء
+          </h2>
+          
+          <div class="purchase-options">
+            <% if (book.price_print && book.price_print > 0) { %>
+              <div class="option-card">
+                <div class="option-header">
+                  <div class="option-title">
+                    <span class="option-icon">📦</span>
+                    النسخة المطبوعة
+                  </div>
+                  <div class="option-price"><%= book.price_print %> دينار</div>
+                </div>
+                
+                <form action="/order" method="POST" class="option-form">
+                  <input type="hidden" name="book_id" value="<%= book.id %>">
+                  <input type="hidden" name="type" value="print">
+                  
+                  <div class="form-group">
+                    <input type="tel" name="phone_number" 
+                           class="phone-input"
+                           placeholder="📱 أدخل رقم هاتفك (10 أو 11 رقم)" 
+                           pattern="[0-9]{10,11}" 
+                           minlength="10" maxlength="11" 
+                           required>
+                    <div class="input-note">
+                      <span class="note-icon">💡</span>
+                      مثال: 7731234567
+                    </div>
+                  </div>
+                  
+                  <button type="submit" class="submit-btn">
+                    <span class="btn-icon">🚚</span>
+                    <span>اطلب النسخة المطبوعة</span>
+                  </button>
+                </form>
+                
+                <div class="option-note">
+                  سيتم تحويل طلبك للناشر للتواصل معك وتوصيل النسخة المطبوعة إلى عنوانك
+                </div>
+              </div>
+            <% } %>
+
+            <% if (book.pdf && book.price_pdf !== null) { %>
+              <div class="option-card">
+                <div class="option-header">
+                  <div class="option-title">
+                    <span class="option-icon">💻</span>
+                    نسخة PDF رقمية
+                  </div>
+                  <div class="option-price"><%= book.price_pdf %> دينار</div>
+                </div>
+                
+                <form action="/pay/pdf" method="POST" class="option-form">
+                  <input type="hidden" name="book_id" value="<%= book.id %>">
+                  <button type="submit" class="submit-btn">
+                    <span class="btn-icon">⚡</span>
+                    <span>شراء وقراءة الآن</span>
+                  </button>
+                </form>
+                
+                <div class="option-note">
+                  دفع إلكتروني آمن - ستحصل على الكتاب فوراً في مكتبتك الشخصية
+                </div>
+              </div>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- روابط إضافية -->
+        <div class="action-links">
+          <a href="/home" class="back-link">
+            <span class="link-icon">←</span>
+            <span>العودة للمتجر</span>
+          </a>
+          <a href="/library" class="library-link">
+            <span class="link-icon">📚</span>
+            <span>مكتبتي الشخصية</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
+
+  <!-- تذييل الصفحة -->
+  <footer>
+    <div class="footer-content">
+      <p>جميع الحقوق محفوظة &copy; 2026 مخازن المعرفة</p>
+      <p>نحن هنا لدعم رحلتك المعرفية</p>
+    </div>
+  </footer>
+
+  <script>
+    // تحسينات تفاعلية لتحسين تجربة المستخدم على الهواتف
+    document.addEventListener('DOMContentLoaded', function() {
+      // تحميل متدرج للصفحة
+      const bookContent = document.querySelector('.book-content');
+      bookContent.style.opacity = '0';
+      bookContent.style.transform = 'translateY(20px)';
+      
+      setTimeout(() => {
+        bookContent.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        bookContent.style.opacity = '1';
+        bookContent.style.transform = 'translateY(0)';
+      }, 150);
+      
+      // تحميل متدرج لبطاقات الخيارات
+      const optionCards = document.querySelectorAll('.option-card');
+      optionCards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(15px)';
+        
+        setTimeout(() => {
+          card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 300 + (index * 200));
+      });
+      
+      // تحسين تجربة النقر على الأجهزة المحمولة
+      const buttons = document.querySelectorAll('.submit-btn, .back-link, .library-link');
+      buttons.forEach(button => {
+        button.addEventListener('touchstart', function() {
+          this.style.transform = 'scale(0.97)';
+        });
+        
+        button.addEventListener('touchend', function() {
+          this.style.transform = 'scale(1)';
+        });
+      });
+      
+      // إضافة تأثير اهتزاز للأيقونة عند تحميل الصفحة
+      setTimeout(() => {
+        const logoIcon = document.querySelector('.logo-icon');
+        logoIcon.style.transition = 'transform 0.4s ease';
+        logoIcon.style.transform = 'scale(1.1) rotate(5deg)';
+        
+        setTimeout(() => {
+          logoIcon.style.transform = 'scale(1) rotate(0deg)';
+        }, 400);
+      }, 500);
+      
+      // تحقق من صحة رقم الهاتف قبل الإرسال
+      const phoneInputs = document.querySelectorAll('input[type="tel"]');
+      phoneInputs.forEach(input => {
+        input.addEventListener('blur', function() {
+          const value = this.value.trim();
+          const phoneRegex = /^[0-9]{10,11}$/;
+          
+          if (value && !phoneRegex.test(value)) {
+            this.style.borderColor = '#e63946';
+            this.style.boxShadow = '0 0 0 3px rgba(230, 57, 70, 0.2)';
+            
+            // إضافة رسالة خطأ مؤقتة
+            let errorMsg = this.nextElementSibling;
+            if (!errorMsg || !errorMsg.classList.contains('error-message')) {
+              errorMsg = document.createElement('div');
+              errorMsg.className = 'input-note error-message';
+              errorMsg.style.color = '#e63946';
+              errorMsg.innerHTML = '<span class="note-icon">⚠️</span> الرجاء إدخال رقم هاتف صحيح (10-11 رقم)';
+              this.parentNode.insertBefore(errorMsg, this.nextElementSibling);
+              
+              setTimeout(() => {
+                if (errorMsg.parentNode) {
+                  errorMsg.parentNode.removeChild(errorMsg);
+                }
+              }, 3000);
+            }
+          } else {
+            this.style.borderColor = '';
+            this.style.boxShadow = '';
+          }
+        });
+        
+        input.addEventListener('input', function() {
+          // السماح فقط بالأرقام
+          this.value = this.value.replace(/[^0-9]/g, '');
+        });
+      });
+      
+      // تحسين تجربة النماذج
+      const forms = document.querySelectorAll('form');
+      forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+          const submitBtn = this.querySelector('.submit-btn span:last-child');
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = 'جاري المعالجة...';
+          
+          // في حالة الحقيقية، لا نمنع الإرسال
+          // هذا فقط لمحاكاة تجربة المستخدم
+          setTimeout(() => {
+            submitBtn.textContent = originalText;
+          }, 2000);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
