@@ -1,38 +1,28 @@
 // db.js
 const { Pool } = require('pg');
 
-// إعداد الاتصال بقاعدة البيانات عبر متغيرات البيئة
+// Railway توفر DATABASE_URL الذي يحتوي على كل تفاصيل الاتصال
 const pool = new Pool({
-  user: process.env.DB_USER,       // اسم المستخدم
-  host: process.env.DB_HOST,       // السيرفر (مثلاً: localhost)
-  database: process.env.DB_NAME,   // اسم قاعدة البيانات
-  password: process.env.DB_PASS,   // كلمة المرور
-  port: process.env.DB_PORT || 5432, // المنفذ الافتراضي لـ PostgreSQL
-    connectionString: process.env.DATABASE_URL, // هذا السطر هو الأهم
+  connectionString: process.env.DATABASE_URL,
   ssl: {
-    rejectUnauthorized: false // ضروري جداً للاتصال بقواعد البيانات السحابية
+    rejectUnauthorized: false // ضروري جداً لتجاوز مشاكل الشهادات في الاستضافات السحابية
   }
 });
 
-
-module.exports = {
-  query: (text, params) => pool.query(text, params),
-};
-
-// اختبار الاتصال عند تشغيل السيرفر
+// اختبار الاتصال عند التشغيل لضمان أن كل شيء سليم
 pool.connect()
   .then(client => {
-    console.log('✅ Connected to PostgreSQL');
+    console.log('✅ Connected to Railway PostgreSQL successfully');
     client.release();
   })
   .catch(err => {
-    console.error('❌ Database connection error:', err.stack);
+    console.error('❌ Database connection error:', err.message);
   });
 
-// دالة عامة لتنفيذ الاستعلامات مع تسجيل الاستعلامات
+// دالة تنفيذ الاستعلامات
 const query = async (text, params) => {
   try {
-    console.log('📌 Executing query:', text, params);
+    // console.log('📌 Executing query:', text); // يمكنك تفعيله للتصحيح
     const result = await pool.query(text, params);
     return result;
   } catch (err) {
