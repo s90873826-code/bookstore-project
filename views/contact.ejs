@@ -2,42 +2,652 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>اتصل بنا - مخازن المعرفة</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Tajawal', sans-serif; background: #f4f7f6; padding: 40px; margin: 0; }
-        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
-        h1 { color: #2d6a4f; text-align: center; }
-        .info-section { margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 20px; text-align: center; }
-        label { display: block; margin: 10px 0 5px; font-weight: bold; }
-        input, textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
-        .btn-send { width: 100%; padding: 12px; background: #2d6a4f; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
-        .btn-send:hover { background: #1b4332; }
+        /* إعادة تعيين القيم الأساسية */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f4f7f6, #ffffff);
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            background: white;
+            padding: clamp(15px, 4vw, 20px) clamp(15px, 5vw, 30px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #2d6a4f;
+        }
+
+        .logo-icon {
+            font-size: clamp(22px, 6vw, 26px);
+            background: rgba(45, 106, 79, 0.1);
+            width: clamp(40px, 10vw, 50px);
+            height: clamp(40px, 10vw, 50px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            font-size: clamp(18px, 5vw, 22px);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: clamp(10px, 3vw, 20px);
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #2d6a4f;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: clamp(14px, 4vw, 16px);
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(45, 106, 79, 0.1);
+            color: #1b4332;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: clamp(20px, 6vw, 40px) clamp(15px, 5vw, 25px);
+            width: 100%;
+        }
+
+        .contact-wrapper {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* بطاقة الاتصال */
+        .contact-card {
+            background: white;
+            padding: clamp(25px, 6vw, 40px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            border: 1px solid rgba(45, 106, 79, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #2d6a4f, #1b4332);
+        }
+
+        h1 {
+            color: #2d6a4f;
+            text-align: center;
+            font-size: clamp(24px, 7vw, 32px);
+            margin-bottom: clamp(15px, 4vw, 25px);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            line-height: 1.4;
+        }
+
+        .contact-icon {
+            font-size: clamp(26px, 7vw, 34px);
+            color: #2d6a4f;
+        }
+
+        /* قسم معلومات الاتصال */
+        .info-section {
+            margin-bottom: clamp(25px, 6vw, 35px);
+            border-bottom: 2px solid rgba(45, 106, 79, 0.15);
+            padding-bottom: clamp(15px, 4vw, 25px);
+            text-align: center;
+        }
+
+        .intro-text {
+            color: #555;
+            font-size: clamp(15px, 4vw, 17px);
+            margin-bottom: clamp(15px, 4vw, 25px);
+            line-height: 1.7;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: clamp(15px, 4vw, 25px);
+            margin-top: clamp(20px, 5vw, 30px);
+        }
+
+        .contact-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: clamp(15px, 4vw, 20px);
+            background: rgba(45, 106, 79, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(45, 106, 79, 0.1);
+        }
+
+        .contact-method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(45, 106, 79, 0.15);
+            background: rgba(45, 106, 79, 0.08);
+        }
+
+        .method-icon {
+            font-size: clamp(28px, 7vw, 36px);
+            margin-bottom: 12px;
+            color: #2d6a4f;
+            background: rgba(45, 106, 79, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .method-title {
+            font-weight: 700;
+            color: #2d6a4f;
+            margin-bottom: 8px;
+            font-size: clamp(16px, 4vw, 18px);
+        }
+
+        .method-detail {
+            color: #555;
+            font-size: clamp(14px, 4vw, 16px);
+            direction: ltr;
+            text-align: center;
+        }
+
+        /* النموذج */
+        form {
+            margin-top: clamp(20px, 5vw, 30px);
+        }
+
+        .form-group {
+            margin-bottom: clamp(15px, 4vw, 25px);
+        }
+
+        label {
+            display: block;
+            margin: 0 0 clamp(6px, 2vw, 10px) 0;
+            font-weight: 600;
+            color: #2d6a4f;
+            font-size: clamp(15px, 4vw, 16px);
+        }
+
+        .required {
+            color: #e63946;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: clamp(12px, 4vw, 16px);
+            border: 2px solid rgba(45, 106, 79, 0.2);
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            font-size: clamp(15px, 4vw, 16px);
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2d6a4f;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #888;
+            opacity: 0.8;
+        }
+
+        /* زر الإرسال */
+        .btn-send {
+            width: 100%;
+            padding: clamp(15px, 4vw, 18px);
+            background: linear-gradient(135deg, #2d6a4f, #1b4332);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: clamp(16px, 4vw, 18px);
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: clamp(15px, 4vw, 25px);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(45, 106, 79, 0.3);
+        }
+
+        .btn-send::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: width 0.4s ease;
+            z-index: 1;
+        }
+
+        .btn-send:hover::before,
+        .btn-send:active::before {
+            width: 100%;
+        }
+
+        .btn-send span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .send-icon {
+            position: relative;
+            z-index: 2;
+            font-size: clamp(18px, 5vw, 20px);
+        }
+
+        .btn-send:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(45, 106, 79, 0.4);
+        }
+
+        /* روابط إضافية */
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(15px, 4vw, 25px);
+            margin-top: clamp(25px, 6vw, 35px);
+            padding-top: clamp(15px, 4vw, 25px);
+            border-top: 1px solid rgba(45, 106, 79, 0.15);
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #2d6a4f;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: clamp(14px, 4vw, 16px);
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: rgba(45, 106, 79, 0.05);
+            border: 1px solid rgba(45, 106, 79, 0.1);
+        }
+
+        .contact-link:hover {
+            background: rgba(45, 106, 79, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .link-icon {
+            font-size: clamp(16px, 4vw, 18px);
+        }
+
+        /* تذييل الصفحة */
+        footer {
+            background: #1a4630;
+            color: white;
+            padding: clamp(20px, 5vw, 30px) 15px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            margin-bottom: clamp(10px, 3vw, 15px);
+            font-size: clamp(14px, 4vw, 15px);
+            opacity: 0.9;
+        }
+
+        /* استجابة للأجهزة الصغيرة */
+        @media (max-width: 768px) {
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .nav-content {
+                justify-content: center;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-links {
+                justify-content: center;
+            }
+            
+            .contact-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-link {
+                width: 100%;
+                max-width: 250px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-card {
+                padding: 20px 15px;
+                border-radius: 16px;
+            }
+            
+            h1 {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .contact-method {
+                padding: 15px 12px;
+            }
+            
+            .method-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            
+            .btn-send {
+                padding: 14px 12px;
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .contact-card {
+                padding: 18px 12px;
+            }
+            
+            .method-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+            
+            input, textarea {
+                padding: 12px 10px;
+            }
+        }
+
+        /* تحسينات للتفاعل مع اللمس */
+        @media (hover: none) {
+            .btn-send:hover {
+                transform: none;
+            }
+            
+            .btn-send:active {
+                transform: scale(0.98);
+            }
+            
+            .contact-method:hover {
+                transform: none;
+            }
+            
+            .contact-method:active {
+                transform: scale(0.98);
+            }
+        }
+
+        /* تحسينات للوصول */
+        input:focus-visible,
+        textarea:focus-visible,
+        .btn-send:focus-visible,
+        .contact-link:focus-visible {
+            outline: 3px solid rgba(45, 106, 79, 0.5);
+            outline-offset: 2px;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>📧 اتصل بنا</h1>
-        <div class="info-section">
-            <p>لديك استفسار؟ نحن هنا للمساعدة</p>
-            <p>📞 هاتف: 9647735243908+</p>
-        </div>
-
-        <form action="/contact" method="POST">
-            <label>الاسم الكامل</label>
-            <input type="text" name="name" required placeholder="أدخل اسمك هنا">
+    <!-- شريط التنقل -->
+    <div class="navbar">
+        <div class="nav-content">
+            <a href="/" class="logo">
+                <div class="logo-icon">📚</div>
+                <span class="logo-text">مخازن المعرفة</span>
+            </a>
             
-            <label>البريد الإلكتروني</label>
-            <input type="email" name="email" required placeholder="email@example.com">
-            
-            <label>رسالتك</label>
-            <textarea name="message" rows="5" required placeholder="كيف يمكننا مساعدتك؟"></textarea>
-            
-            <button type="submit" class="btn-send">إرسال الرسالة الآن 🚀</button>
-        </form>
-        <div style="text-align: center; margin-top: 15px;">
-            <a href="/" style="color: #74c69d; text-decoration: none;">العودة للرئيسية</a>
+            <div class="nav-links">
+                <a href="/">الرئيسية</a>
+                <a href="/books">المكتبة</a>
+                <a href="/about">عن الموقع</a>
+            </div>
         </div>
     </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <div class="contact-wrapper">
+            <div class="contact-card">
+                <h1><span class="contact-icon">📧</span> اتصل بنا</h1>
+                
+                <div class="info-section">
+                    <p class="intro-text">لديك استفسار أو اقتراح؟ نحن هنا للمساعدة! فريق دعم مخازن المعرفة جاهز للرد على استفساراتك في أي وقت.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="method-icon">📞</div>
+                            <div class="method-title">الهاتف</div>
+                            <div class="method-detail">+964 773 524 3908</div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="method-icon">📧</div>
+                            <div class="method-title">البريد الإلكتروني</div>
+                            <div class="method-detail">support@maakazn.com</div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="method-icon">⏰</div>
+                            <div class="method-title">أوقات العمل</div>
+                            <div class="method-detail">الأحد - الخميس<br>9:00 صباحاً - 5:00 مساءً</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form action="/contact" method="POST">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required placeholder="أدخل اسمك الثلاثي هنا">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="example@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">رسالتك <span class="required">*</span></label>
+                        <textarea id="message" name="message" rows="6" required placeholder="كيف يمكننا مساعدتك؟ اكتب رسالتك هنا..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-send">
+                        <span class="send-icon">🚀</span>
+                        <span>إرسال الرسالة الآن</span>
+                    </button>
+                </form>
+                
+                <div class="contact-links">
+                    <a href="/" class="contact-link">
+                        <span class="link-icon">🏠</span>
+                        <span>العودة للرئيسية</span>
+                    </a>
+                    <a href="/faq" class="contact-link">
+                        <span class="link-icon">❓</span>
+                        <span>الأسئلة الشائعة</span>
+                    </a>
+                    <a href="/support" class="contact-link">
+                        <span class="link-icon">💬</span>
+                        <span>الدعم الفني</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <p>جميع الحقوق محفوظة &copy; 2026 مخازن المعرفة</p>
+        </div>
+    </footer>
+
+    <script>
+        // تحسينات تفاعلية لتحسين تجربة المستخدم على الهواتف
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل متدرج للصفحة
+            const contactCard = document.querySelector('.contact-card');
+            contactCard.style.opacity = '0';
+            contactCard.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                contactCard.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                contactCard.style.opacity = '1';
+                contactCard.style.transform = 'translateY(0)';
+            }, 150);
+            
+            // تحميل متدرج لطرق الاتصال
+            const contactMethods = document.querySelectorAll('.contact-method');
+            contactMethods.forEach((method, index) => {
+                method.style.opacity = '0';
+                method.style.transform = 'translateY(15px)';
+                
+                setTimeout(() => {
+                    method.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    method.style.opacity = '1';
+                    method.style.transform = 'translateY(0)';
+                }, 300 + (index * 150));
+            });
+            
+            // تحسين تجربة النقر على الأجهزة المحمولة
+            const buttons = document.querySelectorAll('.btn-send, .contact-link');
+            buttons.forEach(button => {
+                button.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.97)';
+                });
+                
+                button.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // إضافة تأثير اهتزاز للأيقونة عند تحميل الصفحة
+            setTimeout(() => {
+                const logoIcon = document.querySelector('.logo-icon');
+                logoIcon.style.transition = 'transform 0.4s ease';
+                logoIcon.style.transform = 'scale(1.1) rotate(5deg)';
+                
+                setTimeout(() => {
+                    logoIcon.style.transform = 'scale(1) rotate(0deg)';
+                }, 400);
+            }, 500);
+            
+            // التحقق الأساسي من النموذج قبل الإرسال
+            const form = document.querySelector('form');
+            form.addEventListener('submit', function(e) {
+                const name = document.getElementById('name').value.trim();
+                const message = document.getElementById('message').value.trim();
+                
+                if (name.length < 2) {
+                    e.preventDefault();
+                    alert('الرجاء إدخال اسم صحيح (أكثر من حرفين)');
+                    document.getElementById('name').focus();
+                    return;
+                }
+                
+                if (message.length < 10) {
+                    e.preventDefault();
+                    alert('الرجاء كتابة رسالة أكثر تفصيلاً (10 أحرف على الأقل)');
+                    document.getElementById('message').focus();
+                    return;
+                }
+                
+                // تغيير نص زر الإرسال أثناء المعالجة
+                const submitBtn = document.querySelector('.btn-send span:last-child');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'جاري الإرسال...';
+                
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                }, 3000);
+            });
+        });
+    </script>
 </body>
 </html>
