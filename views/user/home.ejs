@@ -24,12 +24,6 @@
       -moz-osx-font-smoothing: grayscale;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: transform 0.3s ease;
-    }
-
-    body.menu-open {
-      transform: translateX(-280px);
-      overflow: hidden;
     }
 
     /* زر القائمة الجانبية (هامبورجر) */
@@ -63,7 +57,7 @@
     }
 
     .menu-toggle.active span:nth-child(1) {
-      transform: rotate(45deg) translate(6px, 6px);
+      transform: rotate(45deg) translate(5px, 5px);
     }
 
     .menu-toggle.active span:nth-child(2) {
@@ -71,14 +65,14 @@
     }
 
     .menu-toggle.active span:nth-child(3) {
-      transform: rotate(-45deg) translate(6px, -6px);
+      transform: rotate(-45deg) translate(7px, -7px);
     }
 
     /* القائمة الجانبية */
     .sidebar-menu {
       position: fixed;
       top: 0;
-      right: -280px;
+      right: -100%;
       width: 280px;
       height: 100%;
       background: linear-gradient(180deg, #ffffff, #f8faf9);
@@ -99,7 +93,7 @@
       display: none;
       position: fixed;
       top: 0;
-      right: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       background: rgba(0, 0, 0, 0.5);
@@ -160,7 +154,7 @@
       display: flex;
       align-items: center;
       gap: 15px;
-      padding: 20px 25px;
+      padding: 18px 25px;
       color: #2f3e46;
       text-decoration: none;
       font-weight: 600;
@@ -683,12 +677,8 @@
 
     @media (max-width: 480px) {
       .sidebar-menu {
-        width: 250px;
-        right: -250px;
-      }
-
-      body.menu-open {
-        transform: translateX(-250px);
+        width: 85%;
+        max-width: 280px;
       }
 
       .menu-toggle {
@@ -727,12 +717,15 @@
 
     @media (max-width: 360px) {
       .sidebar-menu {
-        width: 220px;
-        right: -220px;
+        width: 90%;
+        max-width: 250px;
       }
 
-      body.menu-open {
-        transform: translateX(-220px);
+      .menu-toggle {
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
       }
 
       .cards {
@@ -807,6 +800,9 @@
     <span></span>
   </button>
 
+  <!-- طبقة التعتيم -->
+  <div class="overlay" id="overlay"></div>
+
   <!-- القائمة الجانبية -->
   <div class="sidebar-menu" id="sidebarMenu">
     <div class="sidebar-header">
@@ -815,8 +811,11 @@
     </div>
     
     <ul class="sidebar-nav">
-      <li><a href="/home" class="active"><span class="nav-icon">🏠</span> الرئيسية</a></li>
+      <li><a href="/home"><span class="nav-icon">🏠</span> الرئيسية</a></li>
       <li><a href="/my-library"><span class="nav-icon">📖</span> مكتبتي</a></li>
+      <li><a href="/store" class="active"><span class="nav-icon">🛒</span> المتجر</a></li>
+      <li><a href="/publisher"><span class="nav-icon">📝</span> النشر</a></li>
+      <li><a href="/profile"><span class="nav-icon">👤</span> الملف الشخصي</a></li>
       <li><a href="/logout"><span class="nav-icon">🚪</span> تسجيل الخروج</a></li>
     </ul>
     
@@ -825,9 +824,6 @@
       <p><a href="/privacy">سياسة الخصوصية</a></p>
     </div>
   </div>
-
-  <!-- طبقة التعتيم -->
-  <div class="overlay" id="overlay"></div>
 
   <!-- شريط التنقل -->
   <div class="navbar">
@@ -984,7 +980,6 @@
     const menuToggle = document.getElementById('menuToggle');
     const sidebarMenu = document.getElementById('sidebarMenu');
     const overlay = document.getElementById('overlay');
-    const body = document.body;
 
     // فتح وإغلاق القائمة
     menuToggle.addEventListener('click', function(e) {
@@ -998,14 +993,25 @@
 
     // إغلاق القائمة عند النقر على رابط
     document.querySelectorAll('.sidebar-nav a').forEach(link => {
-      link.addEventListener('click', () => {
-        closeMenu();
+      link.addEventListener('click', function(e) {
+        if (this.getAttribute('href') && !this.getAttribute('href').startsWith('#')) {
+          closeMenu();
+        }
       });
     });
 
     // إغلاق القائمة عند الضغط على زر ESC
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
+        closeMenu();
+      }
+    });
+
+    // إغلاق القائمة عند النقر خارجها
+    document.addEventListener('click', function(e) {
+      if (sidebarMenu.classList.contains('open') && 
+          !sidebarMenu.contains(e.target) && 
+          !menuToggle.contains(e.target)) {
         closeMenu();
       }
     });
@@ -1025,17 +1031,12 @@
       sidebarMenu.classList.add('open');
       overlay.classList.add('active');
       menuToggle.classList.add('active');
-      body.classList.add('menu-open');
-      
-      // إضافة تأثير اهتزاز للقائمة عند فتحها
-      sidebarMenu.style.animation = 'slideIn 0.3s ease';
     }
 
     function closeMenu() {
       sidebarMenu.classList.remove('open');
       overlay.classList.remove('active');
       menuToggle.classList.remove('active');
-      body.classList.remove('menu-open');
     }
 
     // تحسينات تفاعلية لتحسين تجربة المستخدم على الهواتف
@@ -1148,26 +1149,6 @@
           }
         });
       });
-      
-      // إضافة تأثير للقائمة الجانبية
-      const style = document.createElement('style');
-      style.textContent = `
-        @keyframes slideIn {
-          from {
-            transform: translateX(100%);
-          }
-          to {
-            transform: translateX(0);
-          }
-        }
-        
-        @keyframes pulse {
-          0% { transform: scale(1); }
-          50% { transform: scale(1.02); }
-          100% { transform: scale(1); }
-        }
-      `;
-      document.head.appendChild(style);
     });
   </script>
 </body>
