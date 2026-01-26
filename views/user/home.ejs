@@ -155,7 +155,7 @@
     <% books.forEach(book => { %>
       <div class="card">
         <% if (book.cover) { %>
-          <img src="/uploads/covers/<%= book.cover %>" alt="غلاف الكتاب">
+          <img src="/uploads/covers/<%= book.cover %>" alt="<%= book.title %>" class="book-img">
         <% } else { %>
           <img src="https://via.placeholder.com/250x200?text=No+Cover" alt="غلاف غير متوفر">
         <% } %>

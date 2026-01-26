@@ -9,6 +9,16 @@ const multer = require('multer');
 const path = require('path');
 
 const app = express();
+const fs = require('fs');
+
+// التأكد من وجود مجلدات الرفع
+const dirs = ['uploads/covers', 'uploads/pdfs'];
+dirs.forEach(dir => {
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+    console.log(`📁 Created directory: ${dir}`);
+  }
+});
 
 // 1. الإعدادات الأساسية
 app.set('view engine', 'ejs');
@@ -210,6 +220,18 @@ app.get('/publisher/dashboard', isPublisher, async (req, res) => {
         printOrders: printOrdersResult.rows 
     });
   } catch (err) { res.status(500).send('خطأ في تحميل لوحة الناشر'); }
+});
+
+app.get('/pdf-stream/:id', async (req, res) => {
+    try {
+        const book = await db.query('SELECT pdf FROM books WHERE id = $1', [req.params.id]);
+        if (!book.rows[0]) return res.status(404).send('الكتاب غير موجود');
+        
+        const filePath = path.join(__dirname, 'uploads', 'pdfs', book.rows[0].pdf);
+        res.sendFile(filePath);
+    } catch (err) {
+        res.status(500).send('خطأ في تحميل الملف');
+    }
 });
 
 // عرض صفحة إضافة كتاب
