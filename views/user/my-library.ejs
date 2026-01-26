@@ -1,1409 +1,204 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>📚 مكتبتي - مخازن المعرفة</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* إعادة تعيين القيم الأساسية */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background: linear-gradient(135deg, #f8faf9, #ffffff);
-            margin: 0;
-            padding: 0;
-            color: #2f3e46;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            min-height: 100vh;
-            overflow-x: hidden;
-            transition: transform 0.3s ease;
-        }
-
-        body.menu-open {
-            transform: translateX(-280px);
-            overflow: hidden;
-        }
-
-        /* زر القائمة الجانبية (هامبورجر) */
-        .menu-toggle {
-            display: none;
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            width: 48px;
-            height: 48px;
-            background: linear-gradient(135deg, #D7E7D0, #ffffff);
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-            z-index: 1002;
-            cursor: pointer;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 6px;
-            padding: 10px;
-            border: 2px solid rgba(116, 198, 157, 0.3);
-        }
-
-        .menu-toggle span {
-            display: block;
-            width: 24px;
-            height: 3px;
-            background: #2f3e46;
-            border-radius: 3px;
-            transition: all 0.3s ease;
-        }
-
-        .menu-toggle.active span:nth-child(1) {
-            transform: rotate(45deg) translate(7px, 7px);
-        }
-
-        .menu-toggle.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .menu-toggle.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -7px);
-        }
-
-        /* القائمة الجانبية */
-        .sidebar-menu {
-            position: fixed;
-            top: 0;
-            right: -280px;
-            width: 280px;
-            height: 100%;
-            background: linear-gradient(180deg, #ffffff, #f8faf9);
-            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
-            z-index: 1001;
-            transition: right 0.3s ease;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            border-left: 3px solid #74c69d;
-        }
-
-        .sidebar-menu.open {
-            right: 0;
-        }
-
-        .overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            right: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 1000;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .overlay.active {
-            display: block;
-            opacity: 1;
-        }
-
-        /* محتوى القائمة الجانبية */
-        .sidebar-header {
-            padding: 25px 20px;
-            background: linear-gradient(135deg, #D7E7D0, rgba(116, 198, 157, 0.1));
-            border-bottom: 2px solid rgba(116, 198, 157, 0.2);
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .sidebar-logo {
-            font-size: 28px;
-            color: #74c69d;
-            background: rgba(116, 198, 157, 0.2);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(116, 198, 157, 0.3);
-        }
-
-        .sidebar-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #2f3e46;
-        }
-
-        .sidebar-nav {
-            list-style: none;
-            padding: 20px 0;
-            flex: 1;
-        }
-
-        .sidebar-nav li {
-            border-bottom: 1px solid rgba(116, 198, 157, 0.1);
-        }
-
-        .sidebar-nav li:last-child {
-            border-bottom: none;
-        }
-
-        .sidebar-nav a {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 18px 25px;
-            color: #2f3e46;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            background: rgba(255, 255, 255, 0.7);
-        }
-
-        .sidebar-nav a.active,
-        .sidebar-nav a:hover {
-            background: rgba(116, 198, 157, 0.15);
-            color: #1b4332;
-            padding-right: 30px;
-            border-right: 4px solid #74c69d;
-        }
-
-        .nav-icon {
-            font-size: 20px;
-            width: 24px;
-            text-align: center;
-            color: #74c69d;
-        }
-
-        .sidebar-footer {
-            padding: 20px;
-            border-top: 2px solid rgba(116, 198, 157, 0.2);
-            text-align: center;
-            background: linear-gradient(135deg, rgba(116, 198, 157, 0.05), rgba(215, 231, 208, 0.1));
-        }
-
-        .sidebar-footer p {
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 10px;
-        }
-
-        .sidebar-footer a {
-            color: #74c69d;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .sidebar-footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* شريط التنقل */
-        .navbar {
-            background: linear-gradient(135deg, #D7E7D0, #ffffff);
-            padding: clamp(15px, 4vw, 20px) clamp(15px, 5vw, 30px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 999;
-            flex-wrap: wrap;
-            border-bottom: 3px solid #74c69d;
-        }
-
-        .nav-content {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: #2f3e46;
-        }
-
-        .logo-icon {
-            font-size: clamp(22px, 6vw, 26px);
-            background: rgba(116, 198, 157, 0.2);
-            width: clamp(42px, 10vw, 52px);
-            height: clamp(42px, 10vw, 52px);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(116, 198, 157, 0.3);
-        }
-
-        .logo-text {
-            font-size: clamp(18px, 5vw, 22px);
-            font-weight: 700;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: clamp(10px, 3vw, 20px);
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            flex-wrap: wrap;
-        }
-
-        .nav-links li a {
-            text-decoration: none;
-            color: #2f3e46;
-            font-weight: 600;
-            font-size: clamp(14px, 4vw, 16px);
-            padding: 8px 16px;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.5);
-        }
-
-        .nav-links li a.active,
-        .nav-links li a:hover {
-            background: rgba(116, 198, 157, 0.2);
-            color: #1b4332;
-            transform: translateY(-2px);
-        }
-
-        /* الحاوية الرئيسية */
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: clamp(20px, 5vw, 40px) clamp(15px, 4vw, 25px);
-        }
-
-        /* عناوين الصفحة */
-        .page-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: clamp(15px, 4vw, 25px);
-            margin-bottom: clamp(25px, 6vw, 40px);
-            padding-bottom: clamp(15px, 4vw, 25px);
-            border-bottom: 2px solid rgba(116, 198, 157, 0.3);
-        }
-
-        .header-content {
-            flex: 1;
-            min-width: 300px;
-        }
-
-        .page-title {
-            color: #2f3e46;
-            font-size: clamp(26px, 7vw, 34px);
-            margin-bottom: clamp(10px, 3vw, 15px);
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .title-icon {
-            font-size: clamp(28px, 7vw, 36px);
-            color: #74c69d;
-        }
-
-        .page-subtitle {
-            color: #555;
-            font-size: clamp(16px, 4vw, 18px);
-            line-height: 1.7;
-            max-width: 600px;
-        }
-
-        .stats-cards {
-            display: flex;
-            gap: clamp(12px, 3vw, 20px);
-            flex-wrap: wrap;
-        }
-
-        .stat-card {
-            background: white;
-            padding: clamp(15px, 4vw, 20px);
-            border-radius: 16px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-            min-width: 150px;
-            text-align: center;
-            border: 1px solid rgba(116, 198, 157, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-        }
-
-        .stat-number {
-            display: block;
-            font-size: clamp(28px, 7vw, 36px);
-            font-weight: 700;
-            color: #2d6a4f;
-            margin-bottom: 8px;
-        }
-
-        .stat-label {
-            font-size: clamp(14px, 4vw, 15px);
-            color: #666;
-        }
-
-        /* قسم الكتب الرقمية */
-        .section {
-            margin-bottom: clamp(35px, 8vw, 60px);
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: clamp(15px, 4vw, 25px);
-            margin-bottom: clamp(20px, 5vw, 30px);
-        }
-
-        .section-title {
-            color: #2d6a4f;
-            font-size: clamp(22px, 6vw, 26px);
-            padding-bottom: clamp(8px, 2vw, 12px);
-            border-bottom: 3px solid #74c69d;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 700;
-        }
-
-        .section-icon {
-            font-size: clamp(22px, 6vw, 26px);
-            color: #74c69d;
-        }
-
-        .section-actions {
-            display: flex;
-            gap: clamp(10px, 3vw, 15px);
-            flex-wrap: wrap;
-        }
-
-        .action-btn {
-            padding: clamp(10px, 3vw, 12px) clamp(15px, 4vw, 20px);
-            background: rgba(116, 198, 157, 0.1);
-            color: #2f3e46;
-            border: 1px solid rgba(116, 198, 157, 0.3);
-            border-radius: 25px;
-            font-size: clamp(14px, 4vw, 15px);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .action-btn:hover {
-            background: #74c69d;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(116, 198, 157, 0.3);
-        }
-
-        /* شبكة الكتب */
-        .books-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-            gap: clamp(20px, 5vw, 30px);
-        }
-
-        .book-card {
-            background: white;
-            border-radius: 18px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-            overflow: hidden;
-            transition: all 0.4s ease;
-            border: 1px solid rgba(116, 198, 157, 0.2);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
-        .book-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-            border-color: #74c69d;
-        }
-
-        .card-image {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .book-card:hover .card-image {
-            transform: scale(1.05);
-        }
-
-        .card-body {
-            padding: clamp(18px, 4vw, 25px);
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .card-title {
-            margin: 0 0 clamp(12px, 3vw, 16px);
-            font-size: clamp(18px, 5vw, 20px);
-            color: #2f3e46;
-            line-height: 1.4;
-            font-weight: 700;
-            min-height: 2.8em;
-        }
-
-        .card-meta {
-            margin-bottom: auto;
-        }
-
-        .meta-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #555;
-            font-size: clamp(14px, 4vw, 15px);
-            margin-bottom: 8px;
-        }
-
-        .meta-icon {
-            font-size: clamp(16px, 4vw, 17px);
-            color: #74c69d;
-            flex-shrink: 0;
-        }
-
-        .card-footer {
-            margin-top: clamp(15px, 4vw, 20px);
-        }
-
-        .btn-read {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            padding: clamp(12px, 4vw, 15px);
-            background: linear-gradient(135deg, #74c69d, #52b788);
-            color: white;
-            text-decoration: none;
-            border-radius: 12px;
-            font-size: clamp(15px, 4vw, 16px);
-            font-weight: 700;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(116, 198, 157, 0.3);
-        }
-
-        .btn-read:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(116, 198, 157, 0.4);
-        }
-
-        .btn-icon {
-            font-size: clamp(16px, 4vw, 18px);
-        }
-
-        /* قسم الطلبات المطبوعة */
-        .orders-list {
-            display: flex;
-            flex-direction: column;
-            gap: clamp(15px, 4vw, 20px);
-        }
-
-        .order-card {
-            background: white;
-            border-radius: 16px;
-            padding: clamp(20px, 5vw, 25px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-            border: 1px solid rgba(116, 198, 157, 0.2);
-            transition: all 0.3s ease;
-            border-right: 6px solid #74c69d;
-        }
-
-        .order-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-        }
-
-        .order-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: clamp(15px, 4vw, 25px);
-            margin-bottom: clamp(15px, 4vw, 20px);
-            padding-bottom: clamp(12px, 3vw, 15px);
-            border-bottom: 1px solid rgba(116, 198, 157, 0.2);
-        }
-
-        .order-info {
-            display: flex;
-            align-items: center;
-            gap: clamp(15px, 4vw, 20px);
-            flex: 1;
-            min-width: 300px;
-        }
-
-        .order-cover {
-            width: 80px;
-            height: 110px;
-            border-radius: 10px;
-            object-fit: cover;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        .order-details {
-            flex: 1;
-        }
-
-        .order-title {
-            font-size: clamp(18px, 5vw, 20px);
-            color: #2f3e46;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .order-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: clamp(10px, 3vw, 20px);
-            margin-top: 8px;
-        }
-
-        .meta-label {
-            font-size: clamp(14px, 4vw, 15px);
-            color: #666;
-        }
-
-        .meta-value {
-            font-size: clamp(14px, 4vw, 15px);
-            color: #2f3e46;
-            font-weight: 600;
-        }
-
-        .order-status {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 8px;
-        }
-
-        .status-badge {
-            padding: 8px 20px;
-            border-radius: 25px;
-            font-weight: 700;
-            font-size: clamp(14px, 4vw, 15px);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .status-waiting {
-            background: linear-gradient(135deg, #fff4e6, #ffe8cc);
-            color: #d9480f;
-        }
-
-        .status-done {
-            background: linear-gradient(135deg, #ebfbee, #d3f9d8);
-            color: #2b8a3e;
-        }
-
-        .status-processing {
-            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-            color: #1864ab;
-        }
-
-        .status-icon {
-            font-size: clamp(16px, 4vw, 18px);
-        }
-
-        .order-date {
-            font-size: clamp(13px, 3vw, 14px);
-            color: #888;
-            text-align: right;
-        }
-
-        /* حالة فارغة */
-        .empty-state {
-            text-align: center;
-            padding: clamp(40px, 8vw, 60px) 20px;
-            background: white;
-            border-radius: 18px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-            border: 2px dashed rgba(116, 198, 157, 0.3);
-        }
-
-        .empty-icon {
-            font-size: clamp(48px, 12vw, 64px);
-            color: rgba(116, 198, 157, 0.5);
-            margin-bottom: 20px;
-        }
-
-        .empty-title {
-            font-size: clamp(20px, 5vw, 24px);
-            color: #2f3e46;
-            margin-bottom: 15px;
-        }
-
-        .empty-text {
-            color: #666;
-            font-size: clamp(16px, 4vw, 18px);
-            max-width: 500px;
-            margin: 0 auto 25px;
-            line-height: 1.6;
-        }
-
-        .empty-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: clamp(12px, 4vw, 15px) clamp(20px, 5vw, 25px);
-            background: linear-gradient(135deg, #74c69d, #52b788);
-            color: white;
-            text-decoration: none;
-            border-radius: 12px;
-            font-size: clamp(15px, 4vw, 16px);
-            font-weight: 700;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(116, 198, 157, 0.3);
-        }
-
-        .empty-action:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(116, 198, 157, 0.4);
-        }
-
-        /* تذييل الصفحة */
-        footer {
-            background: linear-gradient(135deg, #1a4630, #2f3e46);
-            color: white;
-            padding: clamp(25px, 6vw, 40px) 15px;
-            text-align: center;
-            margin-top: clamp(40px, 8vw, 60px);
-        }
-
-        .footer-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        footer p {
-            margin-bottom: clamp(10px, 3vw, 15px);
-            font-size: clamp(14px, 4vw, 16px);
-            opacity: 0.9;
-        }
-
-        /* استجابة للأجهزة المحمولة */
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: flex;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .navbar {
-                justify-content: center;
-                padding: 15px 20px;
-            }
-
-            .nav-content {
-                justify-content: center;
-                text-align: center;
-                width: 100%;
-            }
-
-            .page-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            
-            .stats-cards {
-                width: 100%;
-                justify-content: center;
-            }
-            
-            .section-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            
-            .section-actions {
-                width: 100%;
-                justify-content: center;
-            }
-            
-            .order-header {
-                flex-direction: column;
-            }
-            
-            .order-status {
-                align-items: flex-start;
-                width: 100%;
-            }
-            
-            .status-badge {
-                align-self: flex-start;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .sidebar-menu {
-                width: 250px;
-                right: -250px;
-            }
-
-            body.menu-open {
-                transform: translateX(-250px);
-            }
-
-            .menu-toggle {
-                top: 15px;
-                right: 15px;
-                width: 42px;
-                height: 42px;
-            }
-
-            .stats-cards {
-                flex-direction: column;
-            }
-            
-            .stat-card {
-                width: 100%;
-            }
-            
-            .order-info {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            
-            .order-cover {
-                align-self: center;
-            }
-            
-            .empty-action {
-                width: 100%;
-                max-width: 300px;
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .sidebar-menu {
-                width: 220px;
-                right: -220px;
-            }
-
-            body.menu-open {
-                transform: translateX(-220px);
-            }
-
-            .books-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .card-title {
-                font-size: 18px;
-            }
-            
-            .btn-read {
-                padding: 12px 10px;
-                font-size: 14px;
-            }
-        }
-
-        @media (min-width: 769px) {
-            .sidebar-menu {
-                display: none;
-            }
-            
-            .menu-toggle {
-                display: none;
-            }
-            
-            .overlay {
-                display: none !important;
-            }
-        }
-
-        /* تحسينات للتفاعل مع اللمس */
-        @media (hover: none) {
-            .book-card:hover,
-            .order-card:hover,
-            .stat-card:hover {
-                transform: none;
-            }
-            
-            .book-card:active,
-            .order-card:active,
-            .stat-card:active {
-                transform: scale(0.98);
-            }
-            
-            .btn-read:hover,
-            .action-btn:hover,
-            .empty-action:hover {
-                transform: none;
-            }
-            
-            .btn-read:active,
-            .action-btn:active,
-            .empty-action:active {
-                transform: scale(0.97);
-            }
-        }
-
-        /* تحسينات للوصول */
-        a:focus-visible,
-        button:focus-visible {
-            outline: 3px solid rgba(116, 198, 157, 0.5);
-            outline-offset: 2px;
-        }
-
-        /* تأثيرات الحركة */
-        @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-            }
-            to {
-                transform: translateX(0);
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>📚 مكتبتي - مخازن المعرفة</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:'Tajawal',sans-serif;
+background:#fff;
+overflow-x:hidden
+}
+
+/* زر القائمة */
+.menu-toggle{
+display:none;
+position:fixed;
+top:15px;
+right:15px;
+width:42px;
+height:42px;
+background:#fff;
+border-radius:10px;
+z-index:2001;
+cursor:pointer;
+border:1px solid #74c69d;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:6px
+}
+.menu-toggle span{
+width:22px;
+height:3px;
+background:#2f3e46;
+border-radius:3px;
+transition:.3s
+}
+.menu-toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.menu-toggle.active span:nth-child(2){opacity:0}
+.menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* القائمة الجانبية */
+.sidebar-menu{
+position:fixed;
+top:0;
+right:-100%;
+width:280px;
+height:100%;
+background:#fff;
+z-index:2000;
+transition:.3s;
+box-shadow:-5px 0 20px rgba(0,0,0,.15);
+display:flex;
+flex-direction:column
+}
+.sidebar-menu.open{right:0}
+
+/* التعتيم */
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+z-index:1999;
+opacity:0;
+pointer-events:none;
+transition:.3s
+}
+.overlay.active{
+opacity:1;
+pointer-events:auto
+}
+
+/* محتوى القائمة */
+.sidebar-header{
+padding:20px;
+background:#eaf5ef;
+display:flex;
+gap:10px;
+align-items:center
+}
+.sidebar-logo{
+font-size:28px
+}
+.sidebar-nav{
+list-style:none;
+padding:10px 0;
+flex:1
+}
+.sidebar-nav a{
+display:block;
+padding:15px 20px;
+text-decoration:none;
+color:#2f3e46;
+font-weight:600
+}
+.sidebar-nav a:hover,
+.sidebar-nav a.active{
+background:#d8f3dc;
+border-right:4px solid #74c69d
+}
+.sidebar-footer{
+padding:15px;
+text-align:center;
+font-size:14px;
+border-top:1px solid #ddd
+}
+
+/* navbar */
+.navbar{
+position:sticky;
+top:0;
+background:#eaf5ef;
+padding:15px 20px;
+z-index:1000
+}
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+text-decoration:none;
+color:#2f3e46;
+font-weight:700
+}
+
+/* موبايل */
+@media(max-width:768px){
+.menu-toggle{display:flex}
+}
+
+/* ديسكتوب */
+@media(min-width:769px){
+.sidebar-menu,.menu-toggle,.overlay{display:none}
+}
+</style>
 </head>
+
 <body>
-    <!-- زر القائمة الجانبية (هامبورجر) -->
-    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
 
-    <!-- القائمة الجانبية -->
-    <div class="sidebar-menu" id="sidebarMenu">
-        <div class="sidebar-header">
-            <div class="sidebar-logo">📚</div>
-            <div class="sidebar-title">مخازن المعرفة</div>
-        </div>
-        
-        <ul class="sidebar-nav">
-            <li><a href="/home"><span class="nav-icon">🏠</span> الرئيسية</a></li>
-            <li><a href="/my-library" class="active"><span class="nav-icon">📖</span> مكتبتي</a></li>
-            <li><a href="/logout"><span class="nav-icon">🚪</span> تسجيل الخروج</a></li>
-        </ul>
-        
-        <div class="sidebar-footer">
-            <p>© 2026 مخازن المعرفة</p>
-            <p><a href="/privacy">سياسة الخصوصية</a></p>
-        </div>
-    </div>
+<button class="menu-toggle" id="menuToggle">
+<span></span><span></span><span></span>
+</button>
 
-    <!-- طبقة التعتيم -->
-    <div class="overlay" id="overlay"></div>
+<div class="sidebar-menu" id="sidebarMenu">
+<div class="sidebar-header">
+<div class="sidebar-logo">📚</div>
+<strong>مخازن المعرفة</strong>
+</div>
 
-    <!-- شريط التنقل -->
-    <div class="navbar">
-        <div class="nav-content">
-            <a href="/" class="logo">
-                <div class="logo-icon">📚</div>
-                <span class="logo-text">مخازن المعرفة</span>
-            </a>
-            
-            <ul class="nav-links">
-                <li><a href="/home"><span class="nav-icon">🏠</span> الرئيسية</a></li>
-                <li><a href="/my-library" class="active"><span class="nav-icon">📖</span> مكتبتي</a></li>
-                <li><a href="/logout"><span class="nav-icon">🚪</span> تسجيل الخروج</a></li>
-            </ul>
-        </div>
-    </div>
+<ul class="sidebar-nav">
+<li><a href="/home">🏠 الرئيسية</a></li>
+<li><a href="/my-library" class="active">📖 مكتبتي</a></li>
+<li><a href="/store">🛒 المتجر</a></li>
+<li><a href="/profile">👤 الملف الشخصي</a></li>
+<li><a href="/logout">🚪 تسجيل الخروج</a></li>
+</ul>
 
-    <!-- المحتوى الرئيسي -->
-    <div class="container">
-        <!-- عنوان الصفحة والإحصائيات -->
-        <div class="page-header">
-            <div class="header-content">
-                <h1 class="page-title">
-                    <span class="title-icon">📚</span>
-                    مكتبتي الشخصية
-                </h1>
-                <p class="page-subtitle">مكانك الآمن لجميع كتبك الرقمية وطلباتك المطبوعة. استمتع بتجربة قراءة فريدة ومتابعة دقيقة لطلباتك</p>
-            </div>
-            
-            <div class="stats-cards">
-                <div class="stat-card">
-                    <span class="stat-number"><%= pdfBooks ? pdfBooks.length : 0 %></span>
-                    <span class="stat-label">كتاب رقمي</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number"><%= printOrders ? printOrders.length : 0 %></span>
-                    <span class="stat-label">طلب مطبوع</span>
-                </div>
-            </div>
-        </div>
+<div class="sidebar-footer">
+© 2026 مخازن المعرفة
+</div>
+</div>
 
-        <!-- قسم الكتب الرقمية -->
-        <div class="section">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <span class="section-icon">📖</span>
-                    كتبك الرقمية (PDF)
-                </h2>
-                
-                <div class="section-actions">
-                    <button class="action-btn" onclick="filterBooks('all')">
-                        <span class="btn-icon">📚</span>
-                        الكل
-                    </button>
-                    <button class="action-btn" onclick="filterBooks('recent')">
-                        <span class="btn-icon">🕒</span>
-                        الأحدث
-                    </button>
-                    <a href="/store" class="action-btn">
-                        <span class="btn-icon">➕</span>
-                        إضافة كتب
-                    </a>
-                </div>
-            </div>
-            
-            <div class="books-grid" id="pdf-books-grid">
-                <% if (pdfBooks && pdfBooks.length > 0) { %>
-                    <% pdfBooks.forEach(book => { %>
-                        <div class="book-card" data-date="<%= book.purchase_date || '2024-01-01' %>">
-                            <img src="<%= book.cover ? '/uploads/covers/' + book.cover : 'https://via.placeholder.com/300x220?text=No+Cover' %>" 
-                                 alt="<%= book.title %>" class="card-image">
-                            
-                            <div class="card-body">
-                                <h3 class="card-title"><%= book.title %></h3>
-                                
-                                <div class="card-meta">
-                                    <% if (book.publisher_name) { %>
-                                    <div class="meta-item">
-                                        <span class="meta-icon">👤</span>
-                                        <span><%= book.publisher_name %></span>
-                                    </div>
-                                    <% } %>
-                                    
-                                    <% if (book.pages) { %>
-                                    <div class="meta-item">
-                                        <span class="meta-icon">📄</span>
-                                        <span><%= book.pages %> صفحة</span>
-                                    </div>
-                                    <% } %>
-                                    
-                                    <% if (book.purchase_date) { %>
-                                    <div class="meta-item">
-                                        <span class="meta-icon">📅</span>
-                                        <span>تم الشراء: <%= formatDate(book.purchase_date) %></span>
-                                    </div>
-                                    <% } %>
-                                </div>
-                                
-                                <div class="card-footer">
-                                    <a href="/read/<%= book.id %>" class="btn-read">
-                                        <span class="btn-icon">📖</span>
-                                        <span>ابدأ القراءة</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    <% }) %>
-                <% } else { %>
-                    <!-- حالة عدم وجود كتب رقمية -->
-                    <div class="empty-state">
-                        <div class="empty-icon">📚</div>
-                        <h3 class="empty-title">لا توجد كتب رقمية لديك حالياً</h3>
-                        <p class="empty-text">يمكنك شراء كتب رقمية من متجرنا والبدء في قراءتها فوراً على أي جهاز</p>
-                        <a href="/store" class="empty-action">
-                            <span class="btn-icon">🛒</span>
-                            <span>تصفح المتجر</span>
-                        </a>
-                    </div>
-                <% } %>
-            </div>
-        </div>
+<div class="overlay" id="overlay"></div>
 
-        <!-- قسم الطلبات المطبوعة -->
-        <div class="section">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <span class="section-icon">🚚</span>
-                    تتبع النسخ المطبوعة
-                </h2>
-                
-                <div class="section-actions">
-                    <button class="action-btn" onclick="filterOrders('all')">
-                        <span class="btn-icon">📋</span>
-                        الكل
-                    </button>
-                    <button class="action-btn" onclick="filterOrders('waiting')">
-                        <span class="btn-icon">⏳</span>
-                        قيد الانتظار
-                    </button>
-                    <button class="action-btn" onclick="filterOrders('done')">
-                        <span class="btn-icon">✅</span>
-                        تم التوصيل
-                    </button>
-                </div>
-            </div>
-            
-            <div class="orders-list" id="orders-list">
-                <% if (printOrders && printOrders.length > 0) { %>
-                    <% printOrders.forEach(order => { %>
-                        <div class="order-card" data-status="<%= order.delivery_status %>">
-                            <div class="order-header">
-                                <div class="order-info">
-                                    <img src="<%= order.cover ? '/uploads/covers/' + order.cover : 'https://via.placeholder.com/80x110?text=No+Cover' %>" 
-                                         alt="<%= order.title %>" class="order-cover">
-                                    
-                                    <div class="order-details">
-                                        <h3 class="order-title"><%= order.title %></h3>
-                                        <p class="meta-label">نسخة ورقية</p>
-                                        
-                                        <div class="order-meta">
-                                            <% if (order.order_date) { %>
-                                            <div>
-                                                <span class="meta-label">تاريخ الطلب:</span>
-                                                <span class="meta-value"><%= formatDate(order.order_date) %></span>
-                                            </div>
-                                            <% } %>
-                                            
-                                            <% if (order.order_number) { %>
-                                            <div>
-                                                <span class="meta-label">رقم الطلب:</span>
-                                                <span class="meta-value">#<%= order.order_number %></span>
-                                            </div>
-                                            <% } %>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="order-status">
-                                    <% if (order.delivery_status === 'تم التوصيل') { %>
-                                        <span class="status-badge status-done">
-                                            <span class="status-icon">✅</span>
-                                            تم التوصيل
-                                        </span>
-                                    <% } else if (order.delivery_status === 'قيد التجهيز') { %>
-                                        <span class="status-badge status-processing">
-                                            <span class="status-icon">🔄</span>
-                                            قيد التجهيز
-                                        </span>
-                                    <% } else { %>
-                                        <span class="status-badge status-waiting">
-                                            <span class="status-icon">⏳</span>
-                                            <%= order.delivery_status || 'قيد التجهيز' %>
-                                        </span>
-                                    <% } %>
-                                    
-                                    <% if (order.estimated_delivery) { %>
-                                    <span class="order-date">التوصيل المتوقع: <%= formatDate(order.estimated_delivery) %></span>
-                                    <% } %>
-                                </div>
-                            </div>
-                            
-                            <% if (order.delivery_address) { %>
-                            <div class="order-footer">
-                                <div class="meta-item">
-                                    <span class="meta-icon">📍</span>
-                                    <span>عنوان التوصيل: <%= order.delivery_address %></span>
-                                </div>
-                            </div>
-                            <% } %>
-                        </div>
-                    <% }) %>
-                <% } else { %>
-                    <!-- حالة عدم وجود طلبات مطبوعة -->
-                    <div class="empty-state">
-                        <div class="empty-icon">📦</div>
-                        <h3 class="empty-title">لا توجد طلبات نسخ مطبوعة حالياً</h3>
-                        <p class="empty-text">يمكنك طلب نسخ مطبوعة من كتبنا والاستمتاع بتجربة القراءة التقليدية</p>
-                        <a href="/store" class="empty-action">
-                            <span class="btn-icon">🛒</span>
-                            <span>تصفح المتجر</span>
-                        </a>
-                    </div>
-                <% } %>
-            </div>
-        </div>
-    </div>
+<div class="navbar">
+<a href="/" class="logo">📚 مخازن المعرفة</a>
+</div>
 
-    <!-- تذييل الصفحة -->
-    <footer>
-        <div class="footer-content">
-            <p>جميع الحقوق محفوظة &copy; 2026 مخازن المعرفة</p>
-            <p>مكتبتك الشخصية في متناول يدك</p>
-        </div>
-    </footer>
+<script>
+const menuToggle=document.getElementById("menuToggle");
+const sidebarMenu=document.getElementById("sidebarMenu");
+const overlay=document.getElementById("overlay");
 
-    <script>
-        // التحكم في القائمة الجانبية
-        const menuToggle = document.getElementById('menuToggle');
-        const sidebarMenu = document.getElementById('sidebarMenu');
-        const overlay = document.getElementById('overlay');
-        const body = document.body;
+/* منع الإغلاق عند الضغط داخل القائمة */
+sidebarMenu.addEventListener("click",e=>e.stopPropagation());
 
-        // فتح وإغلاق القائمة
-        menuToggle.addEventListener('click', function(e) {
-            e.stopPropagation();
-            toggleMenu();
-        });
+menuToggle.addEventListener("click",e=>{
+e.stopPropagation();
+sidebarMenu.classList.toggle("open");
+overlay.classList.toggle("active");
+menuToggle.classList.toggle("active");
+});
 
-        overlay.addEventListener('click', function() {
-            closeMenu();
-        });
+overlay.addEventListener("click",closeMenu);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 
-        // إغلاق القائمة عند النقر على رابط
-        document.querySelectorAll('.sidebar-nav a').forEach(link => {
-            link.addEventListener('click', () => {
-                closeMenu();
-            });
-        });
+function closeMenu(){
+sidebarMenu.classList.remove("open");
+overlay.classList.remove("active");
+menuToggle.classList.remove("active");
+}
+</script>
 
-        // إغلاق القائمة عند الضغط على زر ESC
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeMenu();
-            }
-        });
-
-        // وظائف القائمة
-        function toggleMenu() {
-            const isOpen = sidebarMenu.classList.contains('open');
-            
-            if (isOpen) {
-                closeMenu();
-            } else {
-                openMenu();
-            }
-        }
-
-        function openMenu() {
-            sidebarMenu.classList.add('open');
-            overlay.classList.add('active');
-            menuToggle.classList.add('active');
-            body.classList.add('menu-open');
-            
-            // إضافة تأثير اهتزاز للقائمة عند فتحها
-            sidebarMenu.style.animation = 'slideIn 0.3s ease';
-        }
-
-        function closeMenu() {
-            sidebarMenu.classList.remove('open');
-            overlay.classList.remove('active');
-            menuToggle.classList.remove('active');
-            body.classList.remove('menu-open');
-        }
-
-        // دالة مساعدة لتنسيق التاريخ (افتراضية)
-        function formatDate(dateString) {
-            const date = new Date(dateString);
-            return date.toLocaleDateString('ar-EG', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-        }
-
-        // تحسينات تفاعلية لتحسين تجربة المستخدم على الهواتف
-        document.addEventListener('DOMContentLoaded', function() {
-            // تحميل متدرج للصفحة
-            const sections = document.querySelectorAll('.section');
-            sections.forEach((section, index) => {
-                section.style.opacity = '0';
-                section.style.transform = 'translateY(20px)';
-                
-                setTimeout(() => {
-                    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                    section.style.opacity = '1';
-                    section.style.transform = 'translateY(0)';
-                }, 200 + (index * 300));
-            });
-            
-            // تحميل متدرج للبطاقات
-            const bookCards = document.querySelectorAll('.book-card');
-            bookCards.forEach((card, index) => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(15px)';
-                
-                setTimeout(() => {
-                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                }, 300 + (index * 100));
-            });
-            
-            // تحميل متدرج لبطاقات الطلبات
-            const orderCards = document.querySelectorAll('.order-card');
-            orderCards.forEach((card, index) => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(15px)';
-                
-                setTimeout(() => {
-                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                }, 400 + (index * 100));
-            });
-            
-            // تحسين تجربة النقر على الأجهزة المحمولة
-            const interactiveElements = document.querySelectorAll('.book-card, .order-card, .btn-read, .action-btn, .empty-action');
-            interactiveElements.forEach(element => {
-                element.addEventListener('touchstart', function() {
-                    this.style.transform = 'scale(0.98)';
-                });
-                
-                element.addEventListener('touchend', function() {
-                    this.style.transform = 'scale(1)';
-                });
-            });
-            
-            // إضافة تأثير للأيقونة عند تحميل الصفحة
-            setTimeout(() => {
-                const logoIcon = document.querySelector('.logo-icon');
-                logoIcon.style.transition = 'transform 0.4s ease';
-                logoIcon.style.transform = 'scale(1.1) rotate(5deg)';
-                
-                setTimeout(() => {
-                    logoIcon.style.transform = 'scale(1) rotate(0deg)';
-                }, 400);
-            }, 500);
-            
-            // تحديث الإحصائيات عند التحميل
-            updateStats();
-        });
-        
-        // دالة لتصفية الكتب
-        function filterBooks(filterType) {
-            const booksGrid = document.getElementById('pdf-books-grid');
-            const bookCards = booksGrid.querySelectorAll('.book-card');
-            const actionButtons = document.querySelectorAll('.section-actions .action-btn');
-            
-            // إلغاء تفعيل جميع الأزرار
-            actionButtons.forEach(btn => btn.classList.remove('active'));
-            // تفعيل الزر المحدد
-            event.target.classList.add('active');
-            
-            bookCards.forEach(card => {
-                switch(filterType) {
-                    case 'recent':
-                        // تصفية حسب التاريخ (هذا مثال مبسط)
-                        card.style.display = 'flex';
-                        // في التطبيق الحقيقي، سيكون هناك منطق أكثر تعقيداً
-                        break;
-                    case 'all':
-                    default:
-                        card.style.display = 'flex';
-                        break;
-                }
-                
-                // إضافة تأثير
-                card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-                card.style.opacity = '0.5';
-                card.style.transform = 'scale(0.95)';
-                
-                setTimeout(() => {
-                    card.style.opacity = '1';
-                    card.style.transform = 'scale(1)';
-                }, 300);
-            });
-        }
-        
-        // دالة لتصفية الطلبات
-        function filterOrders(filterType) {
-            const ordersList = document.getElementById('orders-list');
-            const orderCards = ordersList.querySelectorAll('.order-card');
-            const actionButtons = document.querySelectorAll('.section-actions .action-btn');
-            
-            // إلغاء تفعيل جميع الأزرار
-            actionButtons.forEach(btn => btn.classList.remove('active'));
-            // تفعيل الزر المحدد
-            event.target.classList.add('active');
-            
-            orderCards.forEach(card => {
-                const status = card.getAttribute('data-status');
-                
-                switch(filterType) {
-                    case 'waiting':
-                        card.style.display = status === 'تم التوصيل' ? 'none' : 'flex';
-                        break;
-                    case 'done':
-                        card.style.display = status === 'تم التوصيل' ? 'flex' : 'none';
-                        break;
-                    case 'all':
-                    default:
-                        card.style.display = 'flex';
-                        break;
-                }
-                
-                // إضافة تأثير
-                card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-                card.style.opacity = '0.5';
-                card.style.transform = 'scale(0.95)';
-                
-                setTimeout(() => {
-                    card.style.opacity = '1';
-                    card.style.transform = 'scale(1)';
-                }, 300);
-            });
-        }
-    
-        function updateStats() {
-            // تحديث أرقام الإحصائيات مع تأثير
-            const statNumbers = document.querySelectorAll('.stat-number');
-            statNumbers.forEach(stat => {
-                const currentValue = parseInt(stat.textContent);
-                stat.style.transition = 'all 0.5s ease';
-                stat.style.transform = 'scale(1.2)';
-                
-                setTimeout(() => {
-                    stat.style.transform = 'scale(1)';
-                }, 500);
-            });
-        }
-        
-        // دالة لمحاكاة تحديث حالة الطلب (للتجربة)
-        function simulateOrderUpdate(orderId) {
-            const orderCard = document.querySelector(`[data-order-id="${orderId}"]`);
-            if (orderCard) {
-                const statusBadge = orderCard.querySelector('.status-badge');
-                if (statusBadge.classList.contains('status-waiting')) {
-                    statusBadge.classList.remove('status-waiting');
-                    statusBadge.classList.add('status-done');
-                    statusBadge.innerHTML = '<span class="status-icon">✅</span> تم التوصيل';
-                    
-                    // إضافة تأثير
-                    statusBadge.style.transition = 'all 0.5s ease';
-                    statusBadge.style.transform = 'scale(1.2)';
-                    
-                    setTimeout(() => {
-                        statusBadge.style.transform = 'scale(1)';
-                    }, 500);
-                }
-            }
-        }
-    </script>
 </body>
 </html>
