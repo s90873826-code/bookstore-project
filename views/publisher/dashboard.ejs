@@ -2,1285 +2,726 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>لوحة الناشر - مخازن المعرفة</title>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    /* إعادة تعيين القيم الأساسية */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
       font-family: 'Tajawal', Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #f8faf9, #ffffff);
+      background: #fff;
       margin: 0;
-      padding: 0;
+      padding: 20px;
       color: #2f3e46;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      min-height: 100vh;
     }
 
     /* شريط التنقل */
     .navbar {
-      background: linear-gradient(135deg, #D7E7D0, #ffffff);
-      padding: 20px 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
       position: sticky;
       top: 0;
-      z-index: 1000;
-      border-bottom: 3px solid #74c69d;
-      flex-wrap: wrap;
-    }
-
-    .nav-content {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: #2f3e46;
-    }
-
-    .logo-icon {
-      font-size: 26px;
-      background: rgba(116, 198, 157, 0.2);
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(116, 198, 157, 0.3);
-    }
-
-    .logo-text {
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      flex-wrap: wrap;
-    }
-
-    .nav-links li a {
-      text-decoration: none;
-      color: #2f3e46;
-      font-weight: 600;
-      font-size: 16px;
-      padding: 8px 16px;
-      border-radius: 25px;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.5);
-    }
-
-    .nav-links li a:hover {
-      background: rgba(116, 198, 157, 0.2);
-      color: #1b4332;
-      transform: translateY(-2px);
-    }
-
-    /* الحاوية الرئيسية */
-    .container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 30px 20px;
-    }
-
-    /* عنوان الصفحة */
-    .page-header {
-      margin-bottom: 40px;
-      padding-bottom: 25px;
-      border-bottom: 2px solid rgba(116, 198, 157, 0.3);
-    }
-
-    .page-title {
-      color: #2f3e46;
-      font-size: 34px;
-      margin-bottom: 15px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .title-icon {
-      font-size: 36px;
-      color: #74c69d;
-    }
-
-    .page-subtitle {
-      color: #555;
-      font-size: 18px;
-      line-height: 1.7;
-      max-width: 600px;
-    }
-
-    /* قسم الإحصائيات */
-    .stats-section {
-      margin-bottom: 50px;
-    }
-
-    .section-title {
-      color: #2f3e46;
-      font-size: 28px;
-      margin-bottom: 25px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .section-icon {
-      font-size: 30px;
-      color: #74c69d;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
-    }
-
-    .stat-card {
-      background: white;
-      border-radius: 18px;
-      padding: 30px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-      text-align: center;
-      border: 1px solid rgba(116, 198, 157, 0.2);
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
-      border-color: #74c69d;
-    }
-
-    .stat-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, #74c69d, #52b788);
-    }
-
-    .stat-icon {
-      font-size: 40px;
-      margin-bottom: 15px;
-    }
-
-    .stat-label {
-      font-size: 18px;
-      color: #555;
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    .stat-number {
-      font-size: 42px;
-      color: #2f3e46;
-      font-weight: 700;
-    }
-
-    .stat-subtext {
-      font-size: 15px;
-      color: #888;
-      margin-top: 10px;
-    }
-
-    .pdf .stat-icon { color: #2563eb; }
-    .print .stat-icon { color: #2d6a4f; }
-    .books .stat-icon { color: #74c69d; }
-    .revenue .stat-icon { color: #d9480f; }
-
-    /* جداول البيانات */
-    .tables-section {
-      display: flex;
-      flex-direction: column;
-      gap: 50px;
-    }
-
-    .table-container {
-      background: white;
-      border-radius: 18px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-      overflow: hidden;
-      border: 1px solid rgba(116, 198, 157, 0.2);
-      overflow-x: auto;
-    }
-
-    .table-header {
-      padding: 25px;
-      border-bottom: 2px solid rgba(116, 198, 157, 0.3);
+      background: linear-gradient(135deg, #D7E7D0, #ffffff);
+      padding: 15px 30px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 25px;
-    }
-
-    .table-title {
-      font-size: 24px;
-      color: #2f3e46;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .table-actions {
-      display: flex;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .action-btn {
-      padding: 10px 18px;
-      background: rgba(116, 198, 157, 0.1);
-      color: #2f3e46;
-      border: 1px solid rgba(116, 198, 157, 0.3);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 1000;
       border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      margin-bottom: 25px;
+    }
+    .navbar h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #2f3e46;
+    }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar ul li a {
+      text-decoration: none;
+      color: #2f3e46;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    .navbar ul li a:hover { color: #4CAF50; }
+
+    /* قسم الإحصائيات */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .stat-card {
+      background: linear-gradient(135deg, #ffffff, #D7E7D0);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-card h3 {
+      margin-bottom: 10px;
+      font-size: 16px;
+      color: #555;
+    }
+    .stat-card .number {
+      font-size: 28px;
+      color: #2d6a4f;
+      font-weight: bold;
     }
 
-    .action-btn:hover,
-    .action-btn.active {
-      background: #74c69d;
-      color: white;
-      transform: translateY(-2px);
-    }
-
+    /* الجداول */
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 800px;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 40px;
     }
-
-    th {
-      background: linear-gradient(135deg, rgba(116, 198, 157, 0.1), rgba(215, 231, 208, 0.2));
-      color: #2f3e46;
-      font-weight: 700;
-      font-size: 16px;
-      padding: 18px 15px;
-      text-align: right;
-      border-bottom: 2px solid rgba(116, 198, 157, 0.3);
-    }
-
-    td {
-      padding: 15px;
-      border-bottom: 1px solid rgba(116, 198, 157, 0.1);
-      font-size: 15px;
-      text-align: right;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover {
-      background: rgba(116, 198, 157, 0.05);
-    }
-
-    /* تنسيق خلايا الجدول */
-    .book-title {
-      font-weight: 700;
-      color: #2f3e46;
-      font-size: 16px;
-    }
-
-    .book-meta {
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: center;
       font-size: 14px;
-      color: #666;
-      margin-top: 5px;
     }
-
-    .sales-count {
-      font-weight: 700;
-      color: #2d6a4f;
-      font-size: 18px;
+    th {
+      background: #f8f9fa;
+      color: #555;
+      font-weight: bold;
     }
-
-    .customer-name {
-      font-weight: 600;
-      color: #2f3e46;
-    }
-
-    .customer-phone {
-      font-family: monospace;
-      color: #2d6a4f;
-      font-weight: 600;
-      direction: ltr;
-      text-align: left;
-      font-size: 15px;
-    }
+    tr:hover { background: #f9f9f9; }
 
     /* شارات الحالة */
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: 25px;
-      font-size: 14px;
-      font-weight: 700;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 5px;
     }
+    .pending { background: #ffe8cc; color: #d9480f; }
+    .delivered { background: #d3f9d8; color: #2b8a3e; }
 
-    .status-pending {
-      background: linear-gradient(135deg, #ffe8cc, #ffd8a8);
-      color: #d9480f;
-    }
-
-    .status-delivered {
-      background: linear-gradient(135deg, #d3f9d8, #b2f2bb);
-      color: #2b8a3e;
-    }
-
-    .status-processing {
-      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-      color: #1864ab;
-    }
-
-    .status-icon {
-      font-size: 16px;
-    }
-
-    /* عناصر التحكم في الجدول */
-    .status-form {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .status-select {
-      padding: 10px 15px;
-      border: 2px solid rgba(116, 198, 157, 0.3);
-      border-radius: 12px;
-      font-size: 15px;
-      font-family: 'Tajawal', sans-serif;
-      background: white;
-      color: #2f3e46;
-      cursor: pointer;
-      min-width: 140px;
-      transition: all 0.3s ease;
-    }
-
-    .status-select:focus {
-      outline: none;
-      border-color: #74c69d;
-      box-shadow: 0 0 0 3px rgba(116, 198, 157, 0.2);
-    }
-
-    /* أزرار الإجراءات */
-    .action-buttons {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
+    /* الأزرار */
     .btn {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      display: inline-block;
+      padding: 8px 14px;
+      background: #4CAF50;
+      color: #fff;
       text-decoration: none;
-      transition: all 0.3s ease;
-      border: none;
-      min-width: 80px;
-      justify-content: center;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: background 0.3s;
     }
+    .btn:hover { background: #388e3c; }
 
-    .btn-delete {
-      background: rgba(230, 57, 70, 0.1);
-      color: #e63946;
-      border: 1px solid rgba(230, 57, 70, 0.3);
-    }
-
-    .btn-delete:hover {
-      background: #e63946;
-      color: white;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
-    }
-
-    .btn-view {
-      background: rgba(52, 152, 219, 0.1);
-      color: #3498db;
-      border: 1px solid rgba(52, 152, 219, 0.3);
-    }
-
-    .btn-view:hover {
-      background: #3498db;
-      color: white;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
-    }
-
-    /* زر إضافة كتاب عائم */
-    .floating-btn {
+    /* زر إضافة كتاب */
+    .btn-add {
       position: fixed;
-      bottom: 30px;
-      left: 30px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 18px 25px;
-      background: linear-gradient(135deg, #74c69d, #52b788);
+      bottom: 20px;
+      right: 20px;
+      background: #4CAF50;
       color: white;
-      text-decoration: none;
+      padding: 12px 20px;
       border-radius: 50px;
-      font-size: 18px;
-      font-weight: 700;
-      box-shadow: 0 8px 30px rgba(116, 198, 157, 0.4);
-      z-index: 999;
-      transition: all 0.3s ease;
-    }
-
-    .floating-btn:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 40px rgba(116, 198, 157, 0.5);
-    }
-
-    .floating-icon {
-      font-size: 22px;
-    }
-
-    /* حالة عدم وجود بيانات */
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: #666;
-    }
-
-    .empty-icon {
-      font-size: 64px;
-      color: rgba(116, 198, 157, 0.5);
-      margin-bottom: 20px;
-    }
-
-    .empty-text {
-      font-size: 18px;
-      margin-bottom: 25px;
-    }
-
-    .empty-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 15px 25px;
-      background: linear-gradient(135deg, #74c69d, #52b788);
-      color: white;
       text-decoration: none;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 700;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(116, 198, 157, 0.3);
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: background 0.3s;
+      font-size: 14px;
+    }
+    .btn-add:hover { background: #388e3c; }
+
+    select {
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 13px;
     }
 
-    .empty-action:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(116, 198, 157, 0.4);
-    }
-
-    /* تذييل الصفحة */
-    .dashboard-footer {
-      background: linear-gradient(135deg, #1a4630, #2f3e46);
-      color: white;
-      padding: 40px 15px;
-      text-align: center;
-      margin-top: 60px;
-    }
-
-    .footer-content {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .dashboard-footer p {
-      margin-bottom: 15px;
-      font-size: 16px;
-      opacity: 0.9;
-    }
-
-    /* استجابة للأجهزة الصغيرة */
+    /* Responsive */
     @media (max-width: 768px) {
-      .navbar {
-        flex-direction: column;
-        gap: 15px;
-        padding: 15px 20px;
-      }
-      
-      .nav-content {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 15px;
-      }
-      
-      .nav-links {
-        justify-content: center;
-      }
-      
-      .container {
-        padding: 20px 15px;
-      }
-      
-      .page-title {
-        font-size: 28px;
-      }
-      
-      .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-      
-      .table-header {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 20px;
-      }
-      
-      .table-actions {
-        width: 100%;
-        justify-content: center;
-      }
-      
-      .status-form {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      
-      .status-select {
-        width: 100%;
-      }
-      
-      .floating-btn {
-        width: calc(100% - 40px);
-        left: 20px;
-        right: 20px;
-        bottom: 20px;
-        justify-content: center;
-      }
-      
-      th, td {
-        padding: 12px 10px;
-        font-size: 14px;
-      }
+      .navbar { flex-direction: column; gap: 10px; }
+      .navbar h1 { font-size: 20px; }
+      th, td { font-size: 12px; padding: 8px; }
+      .stat-card .number { font-size: 22px; }
     }
-
     @media (max-width: 480px) {
-      .action-buttons {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      
-      .btn {
-        width: 100%;
-        justify-content: center;
-      }
-      
-      .nav-links {
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-      }
-      
-      .nav-links li a {
-        width: 200px;
-        justify-content: center;
-      }
-      
-      .customer-phone {
-        font-size: 13px;
-      }
-      
-      .empty-action {
-        width: 100%;
-        max-width: 300px;
-        justify-content: center;
-      }
-    }
-
-    /* تحسينات للتفاعل مع اللمس */
-    @media (hover: none) {
-      .stat-card:hover,
-      .btn:hover,
-      .floating-btn:hover,
-      .nav-links li a:hover,
-      .action-btn:hover,
-      .empty-action:hover {
-        transform: none;
-      }
-      
-      .stat-card:active,
-      .btn:active,
-      .floating-btn:active,
-      .nav-links li a:active,
-      .action-btn:active,
-      .empty-action:active {
-        transform: scale(0.98);
-      }
-    }
-
-    /* تحسينات للوصول */
-    a:focus-visible,
-    button:focus-visible,
-    select:focus-visible {
-      outline: 3px solid rgba(116, 198, 157, 0.5);
-      outline-offset: 2px;
+      body { padding: 10px; }
+      .btn-add { padding: 10px 16px; font-size: 12px; bottom: 15px; right: 15px; }
+      .stat-card h3 { font-size: 14px; }
+      .stat-card .number { font-size: 20px; }
     }
   </style>
 </head>
 <body>
+
   <!-- شريط التنقل -->
   <div class="navbar">
-    <div class="nav-content">
-      <a href="/" class="logo">
-        <div class="logo-icon">📚</div>
-        <span class="logo-text">مخازن المعرفة</span>
-      </a>
-      
-      <ul class="nav-links">
-        <li><a href="/publisher/dashboard">لوحة التحكم</a></li>
-        <li><a href="/publisher/add-book">إضافة كتاب</a></li>
-        <li><a href="/logout">تسجيل الخروج</a></li>
-      </ul>
+    <h1>مخازن المعرفة</h1>
+    <ul>
+      <li><a href="/logout">تسجيل الخروج</a></li>
+    </ul>
+  </div>
+
+  <!-- قسم الإحصائيات -->
+  <div class="stats">
+    <div class="stat-card">
+      <h3>إجمالي مبيعات PDF</h3>
+      <div class="number"><%= stats.pdfSales %></div>
+    </div>
+    <div class="stat-card">
+      <h3>طلبات النسخ المطبوعة</h3>
+      <div class="number"><%= stats.printSales %></div>
     </div>
   </div>
 
-  <!-- المحتوى الرئيسي -->
-  <div class="container">
-    <!-- عنوان الصفحة -->
-    <div class="page-header">
-      <h1 class="page-title">
-        <span class="title-icon">📊</span>
-        لوحة تحكم الناشر
-      </h1>
-      <p class="page-subtitle">إدارة كتبك ومتابعة المبيعات والطلبات من مكان واحد</p>
-    </div>
-
-    <!-- قسم الإحصائيات -->
-    <div class="stats-section">
-      <h2 class="section-title">
-        <span class="section-icon">📈</span>
-        نظرة عامة على الأداء
-      </h2>
-      
-      <div class="stats-grid">
-        <div class="stat-card pdf">
-          <div class="stat-icon">📄</div>
-          <div class="stat-label">إجمالي مبيعات PDF</div>
-          <div class="stat-number" id="pdfSales">0</div>
-          <div class="stat-subtext">نسخة رقمية</div>
-        </div>
-        
-        <div class="stat-card print">
-          <div class="stat-icon">📦</div>
-          <div class="stat-label">طلبات النسخ المطبوعة</div>
-          <div class="stat-number" id="printSales">0</div>
-          <div class="stat-subtext">طلب مطبوع</div>
-        </div>
-        
-        <div class="stat-card books">
-          <div class="stat-icon">📚</div>
-          <div class="stat-label">الكتب المنشورة</div>
-          <div class="stat-number" id="booksCount">0</div>
-          <div class="stat-subtext">كتاب منشور</div>
-        </div>
-        
-        <div class="stat-card revenue">
-          <div class="stat-icon">💰</div>
-          <div class="stat-label">إجمالي الإيرادات</div>
-          <div class="stat-number" id="totalRevenue">0 د.ع</div>
-          <div class="stat-subtext">دينار عراقي</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- جداول البيانات -->
-    <div class="tables-section">
-      <!-- جدول الكتب المنشورة -->
-      <div class="table-container">
-        <div class="table-header">
-          <h3 class="table-title">
-            <span class="section-icon">📚</span>
-            كتبي المنشورة
-          </h3>
-          
-          <div class="table-actions">
-            <button class="action-btn active" onclick="filterBooks('all')">الكل</button>
-            <button class="action-btn" onclick="filterBooks('pdf')">PDF</button>
-            <button class="action-btn" onclick="filterBooks('print')">مطبوعة</button>
-          </div>
-        </div>
-        
-        <table id="books-table">
-          <thead>
-            <tr>
-              <th>عنوان الكتاب</th>
-              <th>مبيعات PDF</th>
-              <th>مبيعات ورقية</th>
-              <th>الإجراءات</th>
-            </tr>
-          </thead>
-          <tbody id="books-table-body">
-            <!-- سيتم ملؤها بالبيانات من JavaScript -->
-            <tr>
-              <td colspan="4">
-                <div class="empty-state">
-                  <div class="empty-icon">📚</div>
-                  <div class="empty-text">جاري تحميل بيانات الكتب...</div>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- جدول طلبات الشحن -->
-      <div class="table-container">
-        <div class="table-header">
-          <h3 class="table-title">
-            <span class="section-icon">🚚</span>
-            طلبات الشحن والزبائن
-          </h3>
-          
-          <div class="table-actions">
-            <button class="action-btn active" onclick="filterOrders('all')">الكل</button>
-            <button class="action-btn" onclick="filterOrders('pending')">قيد الانتظار</button>
-            <button class="action-btn" onclick="filterOrders('delivered')">تم التوصيل</button>
-          </div>
-        </div>
-        
-        <table id="orders-table">
-          <thead>
-            <tr>
-              <th>المشتري</th>
-              <th>الكتاب</th>
-              <th>رقم الهاتف</th>
-              <th>حالة التوصيل</th>
-              <th>تحديث الحالة</th>
-            </tr>
-          </thead>
-          <tbody id="orders-table-body">
-            <!-- سيتم ملؤها بالبيانات من JavaScript -->
-            <tr>
-              <td colspan="5">
-                <div class="empty-state">
-                  <div class="empty-icon">📦</div>
-                  <div class="empty-text">جاري تحميل بيانات الطلبات...</div>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- زر إضافة كتاب عائم -->
-  <a href="/publisher/add-book" class="floating-btn">
-    <span class="floating-icon">➕</span>
-    <span>إضافة كتاب جديد</span>
-  </a>
-
-  <!-- تذييل الصفحة -->
-  <footer class="dashboard-footer">
-    <div class="footer-content">
-      <p>جميع الحقوق محفوظة &copy; 2026 مخازن المعرفة</p>
-      <p>منصة الناشرين - إدارة الكتب والطلبات</p>
-    </div>
-  </footer>
-
-  <script>
-    // بيانات تجريبية للاختبار
-    const sampleBooks = [
-      {
-        id: 1,
-        title: "تعلم JavaScript من الصفر",
-        publisher_name: "أحمد محمد",
-        pdf_count: 15,
-        print_count: 8,
-        created_at: "2024-01-15",
-        category: "برمجة"
-      },
-      {
-        id: 2,
-        title: "قواعد اللغة العربية",
-        publisher_name: "سارة علي",
-        pdf_count: 23,
-        print_count: 12,
-        created_at: "2024-02-10",
-        category: "لغة عربية"
-      },
-      {
-        id: 3,
-        title: "الطبخ السعودي التقليدي",
-        publisher_name: "خالد حسن",
-        pdf_count: 0,
-        print_count: 5,
-        created_at: "2024-03-05",
-        category: "طبخ"
-      }
-    ];
-
-    const sampleOrders = [
-      {
-        order_id: 1001,
-        customer_name: "محمد عبدالله",
-        book_title: "تعلم JavaScript من الصفر",
-        phone_number: "07701234567",
-        delivery_status: "قيد التجهيز",
-        order_date: "2024-03-20",
-        order_number: "ORD-1001",
-        delivery_address: "بغداد، المنصور"
-      },
-      {
-        order_id: 1002,
-        customer_name: "فاطمة أحمد",
-        book_title: "قواعد اللغة العربية",
-        phone_number: "07709876543",
-        delivery_status: "تم التوصيل",
-        order_date: "2024-03-18",
-        order_number: "ORD-1002",
-        delivery_address: "البصرة، العشار"
-      },
-      {
-        order_id: 1003,
-        customer_name: "علي كريم",
-        book_title: "الطبخ السعودي التقليدي",
-        phone_number: "07705556677",
-        delivery_status: "قيد التجهيز",
-        order_date: "2024-03-22",
-        order_number: "ORD-1003",
-        delivery_address: "أربيل، شارع 60"
-      }
-    ];
-
-    // تحسينات تفاعلية لتحسين تجربة المستخدم على الهواتف
-    document.addEventListener('DOMContentLoaded', function() {
-      // تحميل متدرج للصفحة
-      const sections = document.querySelectorAll('.stats-section, .table-container');
-      sections.forEach((section, index) => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(20px)';
-        
-        setTimeout(() => {
-          section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-          section.style.opacity = '1';
-          section.style.transform = 'translateY(0)';
-        }, 200 + (index * 200));
-      });
-      
-      // تحميل البيانات
-      loadDashboardData();
-      
-      // تحديث العدادات مع تأثير
-      updateCounters();
-    });
-    
-    // دالة لتحميل بيانات لوحة التحكم
-    function loadDashboardData() {
-      // تحديث الإحصائيات
-      updateStatistics();
-      
-      // تحديث جدول الكتب
-      updateBooksTable();
-      
-      // تحديث جدول الطلبات
-      updateOrdersTable();
-      
-      // إضافة تأثير للأيقونة عند تحميل الصفحة
-      setTimeout(() => {
-        const logoIcon = document.querySelector('.logo-icon');
-        logoIcon.style.transition = 'transform 0.4s ease';
-        logoIcon.style.transform = 'scale(1.1) rotate(5deg)';
-        
-        setTimeout(() => {
-          logoIcon.style.transform = 'scale(1) rotate(0deg)';
-        }, 400);
-      }, 500);
-    }
-    
-    // دالة لتحديث الإحصائيات
-    function updateStatistics() {
-      // حساب الإحصائيات من البيانات
-      const pdfSales = sampleBooks.reduce((sum, book) => sum + (book.pdf_count || 0), 0);
-      const printSales = sampleBooks.reduce((sum, book) => sum + (book.print_count || 0), 0);
-      const booksCount = sampleBooks.length;
-      const totalRevenue = (pdfSales * 0.7) + (printSales * 0.8);
-      
-      // تحديث العناصر
-      document.getElementById('pdfSales').textContent = pdfSales;
-      document.getElementById('printSales').textContent = printSales;
-      document.getElementById('booksCount').textContent = booksCount;
-      document.getElementById('totalRevenue').textContent = Math.round(totalRevenue) + ' د.ع';
-    }
-    
-    // دالة لتحديث جدول الكتب
-    function updateBooksTable() {
-      const tbody = document.getElementById('books-table-body');
-      
-      if (sampleBooks.length === 0) {
-        tbody.innerHTML = `
+  <!-- جدول الكتب -->
+  <h2>📚 كتبي المنشورة</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>عنوان الكتاب</th>
+        <th>مبيعات PDF</th>
+        <th>مبيعات ورقية</th>
+        <th>الإجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (books.length > 0) { %>
+        <% books.forEach(book => { %>
           <tr>
-            <td colspan="4">
-              <div class="empty-state">
-                <div class="empty-icon">📚</div>
-                <div class="empty-text">لم تقم بنشر أي كتب بعد</div>
-                <a href="/publisher/add-book" class="empty-action">
-                  <span>➕</span>
-                  <span>ابدأ بنشر كتابك الأول</span>
-                </a>
-              </div>
-            </td>
+            <td><strong><%= book.title %></strong></td>
+            <td><%= book.pdf_count %> نسخة</td>
+            <td><%= book.print_count %> طلب</td>
+            <td><span style="color: #888; font-size: 12px;">قيد المراقبة</span></td>
           </tr>
-        `;
-        return;
-      }
-      
-      let html = '';
-      
-      sampleBooks.forEach(book => {
-        const bookType = book.pdf_count > 0 && book.print_count > 0 ? 'both' : 
-                        (book.pdf_count > 0 ? 'pdf' : 'print');
-        
-        html += `
-          <tr data-type="${bookType}">
-            <td>
-              <div class="book-title">${book.title}</div>
-              <div class="book-meta">الناشر: ${book.publisher_name}</div>
-              <div class="book-meta">
-                ${new Date(book.created_at).toLocaleDateString('ar-EG')}
-              </div>
-            </td>
-            <td>
-              <div class="sales-count">${book.pdf_count || 0}</div>
-              <div class="book-meta">نسخة</div>
-            </td>
-            <td>
-              <div class="sales-count">${book.print_count || 0}</div>
-              <div class="book-meta">طلب</div>
-            </td>
-            <td>
-              <div class="action-buttons">
-                <a href="/book/${book.id}" class="btn btn-view" target="_blank">
-                  <span>👁️</span>
-                  <span>عرض</span>
-                </a>
-                
-                <button type="button" class="btn btn-delete" onclick="confirmBookDeletion(${book.id}, '${book.title}')">
-                  <span>🗑️</span>
-                  <span>حذف</span>
+        <% }) %>
+      <% } else { %>
+        <tr><td colspan="4">لم تقم بنشر أي كتب بعد.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+
+  <!-- جدول الكتب -->
+<h2>📚 كتبي المنشورة</h2>
+<table>
+  <thead>
+    <tr>
+      <th>عنوان الكتاب</th>
+      <th>مبيعات PDF</th>
+      <th>مبيعات ورقية</th>
+      <th>الإجراءات</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (books.length > 0) { %>
+      <% books.forEach(book => { %>
+        <tr>
+          <td><strong><%= book.title %></strong></td>
+          <td><%= book.pdf_count %> نسخة</td>
+          <td><%= book.print_count %> طلب</td>
+          <td>
+            <div style="display: flex; gap: 5px; justify-content: center;">
+
+              <!-- زر حذف -->
+              <form action="/publisher/delete-book" method="POST" onsubmit="return confirm('هل أنت متأكد من حذف هذا الكتاب نهائياً؟');">
+                <input type="hidden" name="bookId" value="<%= book.id %>">
+                <button type="submit" 
+                  style="background: #e63946; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
+                  حذف
                 </button>
-              </div>
-            </td>
-          </tr>
-        `;
-      });
-      
-      tbody.innerHTML = html;
-    }
-    
-    // دالة لتحديث جدول الطلبات
-    function updateOrdersTable() {
-      const tbody = document.getElementById('orders-table-body');
-      
-      if (sampleOrders.length === 0) {
-        tbody.innerHTML = `
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr><td colspan="4">لم تقم بنشر أي كتب بعد.</td></tr>
+    <% } %>
+  </tbody>
+</table>
+
+  <!-- جدول الطلبات -->
+  <h2>🚚 طلبات الشحن والزبائن</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>المشتري</th>
+        <th>الكتاب</th>
+        <th>رقم الهاتف</th>
+        <th>حالة التوصيل</th>
+        <th>تحديث الحالة</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (printOrders && printOrders.length > 0) { %>
+        <% printOrders.forEach(order => { %>
           <tr>
-            <td colspan="5">
-              <div class="empty-state">
-                <div class="empty-icon">📦</div>
-                <div class="empty-text">لا توجد طلبات شحن حالياً</div>
-              </div>
-            </td>
-          </tr>
-        `;
-        return;
-      }
-      
-      let html = '';
-      
-      sampleOrders.forEach(order => {
-        const statusClass = order.delivery_status === 'تم التوصيل' ? 'status-delivered' :
-                          order.delivery_status === 'قيد التجهيز' ? 'status-processing' : 'status-pending';
-        
-        const statusIcon = order.delivery_status === 'تم التوصيل' ? '✅' :
-                          order.delivery_status === 'قيد التجهيز' ? '🔄' : '⏳';
-        
-        html += `
-          <tr data-status="${order.delivery_status}">
+            <td><%= order.customer_name %></td>
+            <td><%= order.book_title %></td>
+            <td style="color: #2d6a4f; font-weight: bold; font-family: monospace;"><%= order.phone_number %></td>
             <td>
-              <div class="customer-name">${order.customer_name || 'مشتري'}</div>
-              <div class="book-meta">
-                ${new Date(order.order_date).toLocaleDateString('ar-EG')}
-              </div>
-            </td>
-            <td>
-              <div class="book-title">${order.book_title}</div>
-              <div class="book-meta">طلب #${order.order_number}</div>
-            </td>
-            <td>
-              <div class="customer-phone">${order.phone_number}</div>
-              ${order.delivery_address ? `
-                <div class="book-meta" style="max-width: 200px;">
-                  ${order.delivery_address}
-                </div>
-              ` : ''}
-            </td>
-            <td>
-              <span class="status-badge ${statusClass}">
-                <span class="status-icon">${statusIcon}</span>
-                ${order.delivery_status}
+              <span class="badge <%= order.delivery_status === 'تم التوصيل' ? 'delivered' : 'pending' %>">
+                <%= order.delivery_status %>
               </span>
             </td>
             <td>
-              <div class="status-form">
-                <select class="status-select" onchange="updateOrderStatus(${order.order_id}, this.value, '${order.customer_name}', '${order.book_title}')">
-                  <option value="قيد التجهيز" ${order.delivery_status === 'قيد التجهيز' ? 'selected' : ''}>قيد التجهيز</option>
-                  <option value="تم التوصيل" ${order.delivery_status === 'تم التوصيل' ? 'selected' : ''}>تم التوصيل</option>
+              <form action="/publisher/update-delivery" method="POST">
+                <input type="hidden" name="orderId" value="<%= order.order_id %>">
+                                <select name="newStatus" onchange="this.form.submit()">
+                  <option value="قيد التجهيز" <%= order.delivery_status === 'قيد التجهيز' ? 'selected' : '' %>>قيد التجهيز</option>
+                  <option value="تم التوصيل" <%= order.delivery_status === 'تم التوصيل' ? 'selected' : '' %>>تم التوصيل</option>
                 </select>
-              </div>
+              </form>
             </td>
           </tr>
-        `;
-      });
+        <% }); %>
+      <% } else { %>
+        <tr><td colspan="5">لا توجد طلبات شحن حالياً.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+
+  <!-- زر إضافة كتاب -->
+  <a href="/publisher/add-book" class="btn-add">➕ إضافة كتاب جديد</a>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>لوحة الناشر - مخازن المعرفة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Tajawal', Tahoma, Arial, sans-serif;
+      background: #fff;
+      margin: 0;
+      padding: 20px;
+      color: #2f3e46;
+    }
+
+    /* شريط التنقل */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(135deg, #D7E7D0, #ffffff);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 1000;
+      border-radius: 8px;
+      margin-bottom: 25px;
+    }
+    .navbar h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #2f3e46;
+    }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar ul li a {
+      text-decoration: none;
+      color: #2f3e46;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    .navbar ul li a:hover { color: #4CAF50; }
+
+    /* قسم الإحصائيات */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .stat-card {
+      background: linear-gradient(135deg, #ffffff, #D7E7D0);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-card h3 {
+      margin-bottom: 10px;
+      font-size: 16px;
+      color: #555;
+    }
+    .stat-card .number {
+      font-size: 28px;
+      color: #2d6a4f;
+      font-weight: bold;
+    }
+
+    /* الجداول */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+      font-size: 14px;
+    }
+    th {
+      background: #f8f9fa;
+      color: #555;
+      font-weight: bold;
+    }
+    tr:hover { background: #f9f9f9; }
+
+    /* شارات الحالة */
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+    .pending { background: #ffe8cc; color: #d9480f; }
+    .delivered { background: #d3f9d8; color: #2b8a3e; }
+
+    /* الأزرار */
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #4CAF50;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btn:hover { background: #388e3c; }
+
+    /* زر إضافة كتاب */
+    .btn-add {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: background 0.3s;
+      font-size: 14px;
+    }
+    .btn-add:hover { background: #388e3c; }
+
+    select {
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body { padding: 15px; }
       
-      tbody.innerHTML = html;
-    }
-    
-    // دالة لتحديث العدادات مع تأثير
-    function updateCounters() {
-      const statNumbers = document.querySelectorAll('.stat-number');
-      statNumbers.forEach(stat => {
-        stat.style.transition = 'all 0.5s ease';
-        stat.style.transform = 'scale(1.2)';
-        
-        setTimeout(() => {
-          stat.style.transform = 'scale(1)';
-        }, 500);
-      });
-    }
-    
-    // دالة لتأكيد حذف الكتاب
-    function confirmBookDeletion(bookId, bookTitle) {
-      if (confirm(`⚠️ هل أنت متأكد من حذف الكتاب "${bookTitle}" نهائياً؟\n\nهذا الإجراء لا يمكن التراجع عنه.`)) {
-        // محاكاة حذف الكتاب
-        const bookIndex = sampleBooks.findIndex(book => book.id === bookId);
-        if (bookIndex !== -1) {
-          sampleBooks.splice(bookIndex, 1);
-          updateBooksTable();
-          updateStatistics();
-          showNotification(`تم حذف الكتاب "${bookTitle}" بنجاح`, 'success');
-        }
+      .navbar { 
+        flex-direction: column; 
+        gap: 10px; 
+        padding: 15px 20px;
+        text-align: center;
+      }
+      
+      .navbar h1 { 
+        font-size: 20px; 
+      }
+      
+      .navbar ul {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      
+      .stats {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 15px;
+      }
+      
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      
+      th, td { 
+        font-size: 13px; 
+        padding: 10px 8px;
+        min-width: 120px;
+      }
+      
+      .stat-card .number { 
+        font-size: 24px; 
+      }
+      
+      .stat-card h3 {
+        font-size: 15px;
+      }
+      
+      h2 {
+        font-size: 20px;
+        margin: 20px 0 15px;
       }
     }
     
-    // دالة لتحديث حالة الطلب
-    function updateOrderStatus(orderId, newStatus, customerName, bookTitle) {
-      if (confirm(`هل أنت متأكد من تحديث حالة طلب ${customerName} لكتاب "${bookTitle}" إلى "${newStatus}"؟`)) {
-        // محاكاة تحديث حالة الطلب
-        const order = sampleOrders.find(o => o.order_id === orderId);
-        if (order) {
-          const oldStatus = order.delivery_status;
-          order.delivery_status = newStatus;
-          
-          // تحديث الجدول
-          updateOrdersTable();
-          
-          // إظهار رسالة نجاح
-          showNotification(`تم تحديث حالة طلب ${customerName} إلى "${newStatus}"`, 'success');
-        }
-      } else {
-        // إرجاع القيمة الأصلية
-        const select = document.querySelector(`select[onchange*="${orderId}"]`);
-        if (select) {
-          const order = sampleOrders.find(o => o.order_id === orderId);
-          if (order) {
-            select.value = order.delivery_status;
-          }
-        }
-      }
-    }
-    
-    // دالة لتصفية الكتب
-    function filterBooks(filterType) {
-      const rows = document.querySelectorAll('#books-table tbody tr[data-type]');
-      const buttons = document.querySelectorAll('#books-table + .table-container .action-btn');
-      
-      // تحديث حالة الأزرار
-      buttons.forEach(btn => {
-        btn.classList.remove('active');
-      });
-      
-      // تفعيل الزر النشط
-      event.target.classList.add('active');
-      
-      rows.forEach(row => {
-        const bookType = row.getAttribute('data-type');
-        
-        if (filterType === 'all' || bookType === filterType) {
-          row.style.display = 'table-row';
-        } else {
-          row.style.display = 'none';
-        }
-        
-        // إضافة تأثير
-        row.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-        row.style.opacity = '0.5';
-        row.style.transform = 'scale(0.98)';
-        
-        setTimeout(() => {
-          row.style.opacity = '1';
-          row.style.transform = 'scale(1)';
-        }, 300);
-      });
-    }
-    
-    // دالة لتصفية الطلبات
-    function filterOrders(filterType) {
-      const rows = document.querySelectorAll('#orders-table tbody tr[data-status]');
-      const buttons = document.querySelectorAll('#orders-table + .table-container .action-btn');
-      
-      // تحديث حالة الأزرار
-      buttons.forEach(btn => {
-        btn.classList.remove('active');
-      });
-      
-      // تفعيل الزر النشط
-      event.target.classList.add('active');
-      
-      rows.forEach(row => {
-        const status = row.getAttribute('data-status');
-        
-        if (filterType === 'all') {
-          row.style.display = 'table-row';
-        } else if (filterType === 'pending') {
-          row.style.display = status !== 'تم التوصيل' ? 'table-row' : 'none';
-        } else if (filterType === 'delivered') {
-          row.style.display = status === 'تم التوصيل' ? 'table-row' : 'none';
-        }
-        
-        // إضافة تأثير
-        row.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-        row.style.opacity = '0.5';
-        row.style.transform = 'scale(0.98)';
-        
-        setTimeout(() => {
-          row.style.opacity = '1';
-          row.style.transform = 'scale(1)';
-        }, 300);
-      });
-    }
-    
-    // دالة لعرض الإشعارات
-    function showNotification(message, type) {
-      // إزالة أي إشعارات سابقة
-      const oldNotification = document.querySelector('.notification');
-      if (oldNotification) {
-        oldNotification.remove();
+    @media (max-width: 480px) {
+      body { 
+        padding: 10px; 
       }
       
-      // إنشاء عنصر الإشعار
-      const notification = document.createElement('div');
-      notification.className = 'notification';
-      notification.innerHTML = `
-        <span style="font-size: 20px;">${type === 'success' ? '✅' : '⚠️'}</span>
-        <span>${message}</span>
-      `;
+      .navbar {
+        padding: 12px 15px;
+        margin-bottom: 20px;
+      }
       
-      // إضافة الأنماط
-      notification.style.cssText = `
-        position: fixed;
-        top: 20px;
-        left: 20px;
-        background: ${type === 'success' ? '#2b8a3e' : '#d9480f'};
-        color: white;
-        padding: 15px 25px;
-        border-radius: 12px;
-        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-        display: flex;
-        align-items: center;
+      .navbar h1 {
+        font-size: 18px;
+      }
+      
+      .stats {
+        grid-template-columns: 1fr;
         gap: 12px;
-        z-index: 10000;
-        font-weight: 600;
-        animation: slideInRight 0.3s ease;
-        max-width: 90%;
-      `;
+      }
       
-      document.body.appendChild(notification);
+      .stat-card {
+        padding: 15px;
+      }
       
-      // إضافة تأثير الإدخال
-      const style = document.createElement('style');
-      style.textContent = `
-        @keyframes slideInRight {
-          from { transform: translateX(-100%); opacity: 0; }
-          to { transform: translateX(0); opacity: 1; }
-        }
-        @keyframes slideOutRight {
-          from { transform: translateX(0); opacity: 1; }
-          to { transform: translateX(-100%); opacity: 0; }
-        }
-      `;
-      document.head.appendChild(style);
+      .stat-card .number { 
+        font-size: 22px; 
+      }
       
-      // إزالة الإشعار بعد 3 ثوانٍ
-      setTimeout(() => {
-        notification.style.animation = 'slideOutRight 0.3s ease';
-        setTimeout(() => notification.remove(), 300);
-      }, 3000);
+      .stat-card h3 {
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      
+      .btn-add { 
+        padding: 10px 16px; 
+        font-size: 12px; 
+        bottom: 15px; 
+        right: 15px;
+        left: 15px;
+        text-align: center;
+      }
+      
+      h2 {
+        font-size: 18px;
+        margin: 15px 0 12px;
+      }
+      
+      table {
+        border-radius: 8px;
+      }
+      
+      th, td {
+        font-size: 12px;
+        padding: 8px 6px;
+        min-width: 100px;
+      }
+      
+      select {
+        padding: 5px;
+        font-size: 12px;
+        width: 100%;
+        max-width: 150px;
+      }
+      
+      .btn {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+      
+      .badge {
+        padding: 4px 10px;
+        font-size: 12px;
+      }
     }
     
-    // تحسين تجربة النقر على الأجهزة المحمولة
-    const interactiveElements = document.querySelectorAll('.btn, .floating-btn, .nav-links li a, .action-btn, .stat-card, .empty-action');
-    interactiveElements.forEach(element => {
-      element.addEventListener('touchstart', function() {
-        this.style.transform = 'scale(0.98)';
-      });
+    @media (max-width: 360px) {
+      .navbar ul {
+        flex-direction: column;
+        gap: 8px;
+      }
       
-      element.addEventListener('touchend', function() {
-        this.style.transform = 'scale(1)';
-      });
-    });
-  </script>
+      .navbar ul li a {
+        display: block;
+        text-align: center;
+        padding: 8px 12px;
+      }
+      
+      .btn-add {
+        font-size: 11px;
+        padding: 8px 14px;
+      }
+      
+      th, td {
+        font-size: 11px;
+        padding: 6px 4px;
+        min-width: 90px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط التنقل -->
+  <div class="navbar">
+    <h1>مخازن المعرفة</h1>
+    <ul>
+      <li><a href="/logout">تسجيل الخروج</a></li>
+    </ul>
+  </div>
+
+  <!-- قسم الإحصائيات -->
+  <div class="stats">
+    <div class="stat-card">
+      <h3>إجمالي مبيعات PDF</h3>
+      <div class="number"><%= stats.pdfSales %></div>
+    </div>
+    <div class="stat-card">
+      <h3>طلبات النسخ المطبوعة</h3>
+      <div class="number"><%= stats.printSales %></div>
+    </div>
+  </div>
+
+  <!-- جدول الكتب -->
+  <h2>📚 كتبي المنشورة</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>عنوان الكتاب</th>
+        <th>مبيعات PDF</th>
+        <th>مبيعات ورقية</th>
+        <th>الإجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (books.length > 0) { %>
+        <% books.forEach(book => { %>
+          <tr>
+            <td><strong><%= book.title %></strong></td>
+            <td><%= book.pdf_count %> نسخة</td>
+            <td><%= book.print_count %> طلب</td>
+            <td><span style="color: #888; font-size: 12px;">قيد المراقبة</span></td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+        <tr><td colspan="4">لم تقم بنشر أي كتب بعد.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+
+  <!-- جدول الكتب -->
+<h2>📚 كتبي المنشورة</h2>
+<table>
+  <thead>
+    <tr>
+      <th>عنوان الكتاب</th>
+      <th>مبيعات PDF</th>
+      <th>مبيعات ورقية</th>
+      <th>الإجراءات</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (books.length > 0) { %>
+      <% books.forEach(book => { %>
+        <tr>
+          <td><strong><%= book.title %></strong></td>
+          <td><%= book.pdf_count %> نسخة</td>
+          <td><%= book.print_count %> طلب</td>
+          <td>
+            <div style="display: flex; gap: 5px; justify-content: center;">
+
+              <!-- زر حذف -->
+              <form action="/publisher/delete-book" method="POST" onsubmit="return confirm('هل أنت متأكد من حذف هذا الكتاب نهائياً؟');">
+                <input type="hidden" name="bookId" value="<%= book.id %>">
+                <button type="submit" 
+                  style="background: #e63946; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
+                  حذف
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr><td colspan="4">لم تقم بنشر أي كتب بعد.</td></tr>
+    <% } %>
+  </tbody>
+</table>
+
+  <!-- جدول الطلبات -->
+  <h2>🚚 طلبات الشحن والزبائن</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>المشتري</th>
+        <th>الكتاب</th>
+        <th>رقم الهاتف</th>
+        <th>حالة التوصيل</th>
+        <th>تحديث الحالة</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (printOrders && printOrders.length > 0) { %>
+        <% printOrders.forEach(order => { %>
+          <tr>
+            <td><%= order.customer_name %></td>
+            <td><%= order.book_title %></td>
+            <td style="color: #2d6a4f; font-weight: bold; font-family: monospace;"><%= order.phone_number %></td>
+            <td>
+              <span class="badge <%= order.delivery_status === 'تم التوصيل' ? 'delivered' : 'pending' %>">
+                <%= order.delivery_status %>
+              </span>
+            </td>
+            <td>
+              <form action="/publisher/update-delivery" method="POST">
+                <input type="hidden" name="orderId" value="<%= order.order_id %>">
+                <select name="newStatus" onchange="this.form.submit()">
+                  <option value="قيد التجهيز" <%= order.delivery_status === 'قيد التجهيز' ? 'selected' : '' %>>قيد التجهيز</option>
+                  <option value="تم التوصيل" <%= order.delivery_status === 'تم التوصيل' ? 'selected' : '' %>>تم التوصيل</option>
+                </select>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      <% } else { %>
+        <tr><td colspan="5">لا توجد طلبات شحن حالياً.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+
+  <!-- زر إضافة كتاب -->
+  <a href="/publisher/add-book" class="btn-add">➕ إضافة كتاب جديد</a>
+
 </body>
 </html>
